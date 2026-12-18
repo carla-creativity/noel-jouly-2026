@@ -240,8 +240,8 @@ body.away #soundHint{display:none}
 #cityPhoto:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,14,0) 30%,rgba(10,10,14,.35) 55%,rgba(10,10,14,.75) 100%)}
 #act4.photo #cityPhoto{display:block}
 /* ornaments background: the sharp picture across the top at its natural sharpness, a softened copy filling the rest */
-#cityPhoto.xmas{background:url(img/xmas-top.png) center top/100% auto no-repeat,url(img/xmas-soft.jpg) center/cover #0d241f}
-@media (min-aspect-ratio:4/3){#cityPhoto.xmas{background:url(img/xmas.jpg) center/cover #0d241f}}
+#cityPhoto.xmas{background:url(xmas-top.png) center top/100% auto no-repeat,url(xmas-soft.jpg) center/cover #0d241f}
+@media (min-aspect-ratio:4/3){#cityPhoto.xmas{background:url(xmas.jpg) center/cover #0d241f}}
 #act4.photo #city{display:none}
 #act4.photo .inner{padding-top:46svh}
 #act4.photo .toMap{text-shadow:0 1px 6px rgba(0,0,0,.6)}
@@ -707,7 +707,7 @@ const TREE = buildTree();
 /* ---------- the moon scene ---------- */
 function buildMoon() {                               // your photo of the moon and the sleigh
   $("#moonScene").style.display = "none";
-  const a = $("#act2"); a.style.backgroundImage = 'url("img/moon.jpg")'; a.style.backgroundSize = "cover"; a.style.backgroundPosition = "center top";
+  const a = $("#act2"); a.style.backgroundImage = 'url("moon.jpg")'; a.style.backgroundSize = "cover"; a.style.backgroundPosition = "center top";
 }
 
 /* ---------- the opening sequence (runs by itself) ---------- */
@@ -893,7 +893,7 @@ const GAMES = [
   { title: "Rebuild",             reward: "A wrapped gift" },
   { title: "The final guess",     reward: "A sealed letter" }
 ];
-const CITY_PHOTOS = ["xmas", "xmas", "xmas", "xmas", "xmas"];   // "xmas" = the ornaments background (layered, see CSS); or a photo path like "img/paris.jpg"
+const CITY_PHOTOS = ["xmas", "xmas", "xmas", "xmas", "xmas"];   // "xmas" = the ornaments background (layered, see CSS); or a photo path like "paris.jpg"
 const GIFTS = [
   { name: "Unwrap gift number 1", which: "", note: "Hopefully, after this year, you will take care of yourself — and use this gift to glow." },
   { name: "Unwrap gift number 2", which: "", note: "The moment I saw it, I thought of you." },
@@ -955,8 +955,8 @@ const GAME2 = {
 const GAME3 = {
   intro: "Eight things changed between these two pictures. You have three hearts — lose them all and a new picture appears.",
   pictures: [
-    { a: "img/spot1a.jpg", b: "img/spot1b.jpg", ratio: 0.8375, diffs: [[25.6, 14.7, 12.2], [36.4, 91.9, 10.4], [59.0, 71.4, 8.9], [50.9, 7.3, 7.5], [47.9, 43.7, 6.0], [75.7, 70.7, 6.0], [68.6, 85.9, 5.4], [90.4, 89.5, 5.5]] },
-    { a: "img/spot2a.jpg", b: "img/spot2b.jpg", ratio: 0.836,  diffs: [[9.6, 70.5, 14.8], [55.2, 59.5, 8.6], [33.2, 63.1, 9.1], [68.4, 92.9, 8.5], [53.7, 28.5, 7.5], [18.2, 21.5, 7.0], [94.7, 8.2, 7.0], [87.7, 88.8, 6.0]] }
+    { a: "spot1a.jpg", b: "spot1b.jpg", ratio: 0.8375, diffs: [[25.6, 14.7, 12.2], [36.4, 91.9, 10.4], [59.0, 71.4, 8.9], [50.9, 7.3, 7.5], [47.9, 43.7, 6.0], [75.7, 70.7, 6.0], [68.6, 85.9, 5.4], [90.4, 89.5, 5.5]] },
+    { a: "spot2a.jpg", b: "spot2b.jpg", ratio: 0.836,  diffs: [[9.6, 70.5, 14.8], [55.2, 59.5, 8.6], [33.2, 63.1, 9.1], [68.4, 92.9, 8.5], [53.7, 28.5, 7.5], [18.2, 21.5, 7.0], [94.7, 8.2, 7.0], [87.7, 88.8, 6.0]] }
   ],
   hearts: 3,
   clue: "Long ago, in the Arab world, people tested their eyesight on two stars that sit side by side in the sky: Mizar and Alcor.",   // the clue she wins (no gift)
@@ -966,7 +966,7 @@ const GAME3 = {
 // GAME IV — the 16-piece photograph
 const GAME4 = {
   intro: "Look closely: you will see this photograph for ten seconds. Then it breaks into sixteen pieces — put it back together. The code for the lock is written across it.",
-  photo: "img/paris.jpg",                           // Paris (kept on purpose)
+  photo: "paris.jpg",                           // Paris (kept on purpose)
   code: "1802",                                     // the year the astronomer William Herschel named stars that orbit each other
   codeMeaning: "1802 — the year the astronomer William Herschel gave a name to stars that turn around each other. Remember it.",
   previewSeconds: 10
@@ -1020,7 +1020,7 @@ const PENALTY = [
 const LOCK_TRIES = 3;                                                     // wrong codes allowed on the number lock (game IV)
 
 const ENDING = {
-  photos: ["img/us1.jpg", "img/us2.jpg", "img/us3.jpg", "img/us4.jpg", "img/us5.jpg", "img/us6.jpg"],    // ✎ every photo of the two of you, e.g. "img/us1.jpg"
+  photos: ["us1.jpg", "us2.jpg", "us3.jpg", "us4.jpg", "us5.jpg", "us6.jpg"],    // ✎ every photo of the two of you, e.g. "us1.jpg"
   line1: "Merry Christmas,",
   line2: "my dear friend",
   small: "Christmas 2026"
