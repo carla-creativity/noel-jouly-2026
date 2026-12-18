@@ -1704,9 +1704,10 @@ function skipOpening() {
 $("#skipOpen").onclick = skipOpening;
 
 /* ---------- start ---------- */
-if (!replayTree && (location.hash === "#map" || S.won > 0 || S.cur != null)) {
+// every visit starts with the tree; her progress is kept and the stars pick up where she left off
+if (!replayTree && location.hash === "#map") {
   document.body.classList.add("shown"); $("#act1").style.display = "none"; $("#skipOpen").style.display = "none";
-  if (S.cur != null && S.cur >= 0 && S.cur < 5) openGame(S.cur); else { S.cur = null; goScene("act3", () => drawMap(false)); }
+  S.cur = null; goScene("act3", () => drawMap(false));
 } else run();
 
 
