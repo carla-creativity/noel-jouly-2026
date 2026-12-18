@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>For Jouly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#fffaf2; --gold:#c9a45e; --gold-light:#f3dfae; --gold-dark:#9b7a3e;
+  --velvet:#9e1622; --ink:#3a3140; --ink-soft:#7d7183;
+  --script:'Pinyon Script',cursive; --serif:'Cormorant Garamond',Georgia,serif; --caps:'Jost',system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{touch-action:manipulation}
+body{font-family:var(--serif);color:var(--ink)}
+button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
+.caps{font-family:var(--caps);text-transform:uppercase;letter-spacing:.3em;font-size:11px;font-weight:400}
+canvas{position:fixed;inset:0;pointer-events:none}
+
+/* ---------- act I: the tree ---------- */
+#act1{position:fixed;inset:0;opacity:0;transition:opacity 2.8s ease}
+body.shown #act1{opacity:1}
+#night{position:absolute;inset:0;background:
+  radial-gradient(ellipse at 50% 40%,rgba(255,206,140,var(--warm,0)) 0%,transparent 55%),
+  radial-gradient(ellipse at 50% 115%,#33506a 0%,transparent 60%),
+  linear-gradient(180deg,#070d18 0%,#121f33 55%,#22394f 100%)}
+#bokeh{position:absolute;z-index:1}
+#treeWrap{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:center}
+#tree{height:min(90svh,165vw);width:auto;display:block;overflow:visible}
+.for{position:absolute;top:calc(env(safe-area-inset-top) + 4svh);left:0;right:0;text-align:center;z-index:3;color:var(--gold-light);opacity:0;transition:opacity 3s 1.2s}
+body.shown .for{opacity:1}
+.for .name{font-family:var(--script);font-size:clamp(42px,12vw,60px);line-height:1;text-shadow:0 0 18px rgba(243,223,174,.25)}
+.for .caps{opacity:.55;color:#e9e2d4}
+
+.bulb .core{fill:#3a3628;transition:fill .25s}
+.bulb .halo{opacity:0;transform-box:fill-box;transform-origin:center}
+.bulb.on .core{fill:#fff8e2}
+.bulb.on .halo{opacity:1;animation:twinkle var(--tw,3.2s) ease-in-out var(--td,0s) infinite}
+.bulb.pop .halo{animation:pop .55s ease-out}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.6}}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.4)}100%{transform:scale(1)}}
+.wire{stroke:#08150e;stroke-width:.6;fill:none;opacity:.75;transition:stroke 1.2s}
+body.allLit .wire{stroke:#6b5830}
+#ambient{opacity:0;transition:opacity .4s}
+.bauble{transition:filter 1s}
+body.allLit .bauble{filter:brightness(1.25)}
+
+/* the embroidered star, then the real star */
+#ornament{transform-box:fill-box;transform-origin:center;transition:opacity 1.6s ease,transform 2s ease}
+#ornament .shine{opacity:0}
+body.glint #ornament .shine{animation:sweep 1.6s ease-in-out forwards}
+@keyframes sweep{0%{opacity:0;transform:translateX(-60px)}40%{opacity:1}100%{opacity:0;transform:translateX(60px)}}
+body.real #ornament{opacity:0;transform:scale(.6)}
+#realStar{opacity:0;transition:opacity 1.8s ease}
+#realStar .flares{transform-box:fill-box;transform-origin:center;transform:scale(.15);transition:transform 2.6s cubic-bezier(.2,.8,.2,1)}
+#realStar .beam{transform-box:fill-box;transform-origin:top;transform:scaleY(0);transition:transform 3s cubic-bezier(.2,.8,.2,1) .4s}
+body.real #realStar{opacity:1}
+body.real #realStar .flares{transform:scale(1)}
+body.real #realStar .beam{transform:scaleY(1)}
+body.real #realStar .pulse{animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.75}}
+
+#flare{position:fixed;z-index:20;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,#fffdf6 0%,#fff6e0 35%,rgba(255,236,196,.7) 55%,rgba(255,226,170,0) 72%);
+  transition:transform 2.6s cubic-bezier(.55,0,.45,1),opacity .8s}
+#flare{transform:scale(.1)}
+body.flare #flare{opacity:1;transform:scale(17)}
+#whiteout{position:fixed;inset:0;z-index:21;background:#fffaf0;opacity:0;pointer-events:none;transition:opacity 1.2s}
+body.whiteout #whiteout{opacity:1}
+body.act2 #whiteout{opacity:0;transition:opacity 2.6s ease}
+body.act2 #flare{display:none}
+body.act2 #act1{display:none}
+
+/* ---------- act II: the moon and the welcome letter ---------- */
+#act2{position:fixed;inset:0;display:none}
+body.act2 #act2{display:block}
+#moonScene{position:absolute;inset:0;width:100%;height:100%}
+.sleigh{animation:fly 22s linear infinite}
+@keyframes fly{0%{transform:translate(-330px,40px)}100%{transform:translate(430px,-70px)}}
+.sleigh{animation-delay:-9s}
+.deer{animation:gallop .9s ease-in-out infinite}
+@keyframes gallop{50%{transform:translateY(-2.5px)}}
+#letterScroll{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:3;padding:0 18px calc(env(safe-area-inset-bottom) + 40px)}
+.spacer{height:52svh}
+.letter{max-width:410px;margin:0 auto;position:relative;padding:44px 28px 36px;
+  background:radial-gradient(circle at 20% 0%,#fff 0%,transparent 50%),repeating-linear-gradient(90deg,rgba(150,120,90,.025) 0 1px,transparent 1px 3px),var(--ivory);
+  box-shadow:0 -10px 60px rgba(255,220,150,.18),0 30px 60px rgba(0,0,0,.45);border-radius:2px;opacity:0;top:60px}
+.letter{transition:opacity 1.8s ease,top 1.8s cubic-bezier(.2,.8,.2,1)}
+body.showLetter .letter{opacity:1;top:0}
+.letter:before{content:"";position:absolute;inset:9px;border:1px solid rgba(201,164,94,.6);pointer-events:none}
+.letter:after{content:"";position:absolute;inset:14px;border:1px solid rgba(201,164,94,.22);pointer-events:none}
+.letter .ar{font-family:'Amiri',serif;text-align:center;font-size:22px;color:var(--gold-dark)}
+.letter .top{text-align:center;color:var(--gold-dark)}
+.letter .dear{font-family:var(--script);font-size:52px;color:var(--velvet);text-align:center;line-height:1.1;margin:6px 0 18px}
+.letter p{font-size:20px;line-height:1.62;margin:0 0 15px}
+.fade{opacity:0;transform:translateY(8px);transition:opacity 1.4s,transform 1.4s}
+.fade.in{opacity:1;transform:none}
+.five{display:flex;justify-content:center;gap:16px;margin:22px 0 6px}
+.five svg{width:20px;height:30px;opacity:.2;transition:opacity .6s,transform .6s}
+.five svg.in{opacity:1;transform:scale(1.15)}
+.sign{font-family:var(--script);font-size:38px;text-align:right;color:var(--velvet);margin-top:6px}
+.cta{text-align:center;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--caps);font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;
+  padding:16px 26px;background:var(--velvet);color:#fff5ea;border:1px solid #7c0f19;box-shadow:inset 0 0 0 3px var(--velvet),inset 0 0 0 4px rgba(255,230,200,.45),0 10px 24px rgba(120,20,30,.25)}
+.btn:active{transform:scale(.97)}
+#replay{color:#e9e2d4;opacity:0;padding:10px;transition:opacity 2s 3s}
+body.showLetter #replay{opacity:.75}
+.scrollhint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 18px);text-align:center;color:#e9e2d4;opacity:0;transition:opacity 1s;z-index:4;pointer-events:none}
+body.showLetter .scrollhint{opacity:.7}
+
+#snow{z-index:6}
+#musicBtn{position:fixed;z-index:30;top:calc(env(safe-area-inset-top) + 14px);right:14px;width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(243,223,174,.45);background:rgba(10,16,28,.4);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;color:var(--gold-light);opacity:0;transition:opacity 2s 2s}
+body.shown #musicBtn{opacity:1}
+#musicBtn svg{width:17px;height:17px}
+#musicBtn .off{display:none}#musicBtn.muted .on{display:none}#musicBtn.muted .off{display:block}
+#soundHint{position:fixed;z-index:30;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 12px);text-align:center;font-size:10px;color:#4f5f74;opacity:0;transition:opacity 2s;pointer-events:none}
+body.shown #soundHint{opacity:.7}
+body.unlocked #soundHint{opacity:0!important}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+
+/* ---------- scenes after the letter ---------- */
+.scene{position:fixed;inset:0;z-index:5;display:none;opacity:0;transition:opacity 1.2s ease;background:linear-gradient(180deg,#0b1424 0%,#15253a 55%,#24384f 100%)}
+.scene.on{display:block}
+.scene.vis{opacity:1}
+body.away #act2{display:none}
+body.away #soundHint{display:none}
+
+/* ---------- the starry map ---------- */
+#mapSvg{position:absolute;inset:0;width:100%;height:100%}
+.mstar{cursor:pointer}
+.mstar .glow{opacity:0;transition:opacity 1.2s}
+.mstar.done .glow{opacity:.55}
+.mstar.current .glow{opacity:.9;animation:mpulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes mpulse{50%{opacity:.45;transform:scale(1.18)}}
+.mstar .shape{transition:fill 1s}
+.mstar.locked .shape{fill:#243650;stroke:#4a6282}
+.mstar.done .shape,.mstar.current .shape{fill:url(#mGold);stroke:#8a6526}
+.mstar.burst .shape{animation:mburst 1.4s ease}
+@keyframes mburst{40%{transform:scale(1.5)}}
+.mstar .shape{transform-box:fill-box;transform-origin:center}
+.mlabel .num{font-family:var(--caps);font-size:9px;letter-spacing:3px;fill:#c9a45e}
+.mlabel .t{font-family:var(--serif);font-style:italic;font-size:19px;fill:#f6efe2}
+.mlabel .r{font-family:var(--caps);font-size:8px;letter-spacing:2px;fill:#a9b6c8}
+.mstar.locked + .mlabel .t{fill:#7d8ca3}
+.mstar.current + .mlabel .r{fill:#f3dfae}
+.seg{fill:none;stroke-linecap:round}
+.seg.dim{stroke:#3c5272;stroke-width:1.2;stroke-dasharray:2 6}
+.seg.lit{stroke:#f3dfae;stroke-width:1.6;filter:url(#mGlowF)}
+.maphead{position:absolute;top:calc(env(safe-area-inset-top) + 3svh);left:0;right:0;text-align:center;color:var(--gold-light);pointer-events:none}
+.maphead .s{font-family:var(--script);font-size:clamp(38px,11vw,52px);line-height:1.05}
+.maphead .caps{color:#c9cfdb;opacity:.7}
+.maptip{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 36px);text-align:center;color:#e9e2d4;opacity:.75;pointer-events:none}
+
+/* ---------- a game ---------- */
+#act4{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 40px)}
+#act4 #city{position:fixed}
+.toMap{color:#e9e2d4;opacity:.8;padding:6px 2px 14px}
+.card{max-width:420px;margin:0 auto;position:relative;padding:34px 22px 30px;
+  background:radial-gradient(circle at 20% 0%,#fff 0%,transparent 50%),repeating-linear-gradient(90deg,rgba(150,120,90,.025) 0 1px,transparent 1px 3px),var(--ivory);
+  box-shadow:0 30px 60px rgba(0,0,0,.45);border-radius:2px}
+.card:before{content:"";position:absolute;inset:9px;border:1px solid rgba(201,164,94,.6);pointer-events:none}
+.card:after{content:"";position:absolute;inset:14px;border:1px solid rgba(201,164,94,.22);pointer-events:none}
+.gh{text-align:center;margin-bottom:18px}
+.gh .caps{color:var(--gold-dark)}
+.gh h2{font-family:var(--serif);font-style:italic;font-weight:500;font-size:32px;margin:6px 0 0;line-height:1.1}
+.gh p{font-style:italic;color:var(--ink-soft);font-size:18px;margin:8px 0 0;line-height:1.4}
+.dots{display:flex;justify-content:center;gap:7px;margin-top:12px}
+.dots i{width:22px;height:2px;background:rgba(155,122,62,.25)}
+.dots i.on{background:var(--gold)}
+.riddle{font-size:23px;line-height:1.4;text-align:center;font-style:italic;margin:4px 0 22px}
+.answer{display:flex;flex-direction:column;align-items:center;gap:16px}
+.answer input{width:100%;border:0;border-bottom:1px solid var(--gold);background:transparent;font:inherit;font-size:24px;text-align:center;padding:8px 4px;color:var(--ink);outline:none;border-radius:0}
+.answer input::placeholder{color:rgba(125,113,131,.55);font-style:italic}
+.letters{display:flex;justify-content:center;gap:8px;margin:24px 0 0}
+.letters span{width:40px;height:48px;border:1px solid rgba(201,164,94,.6);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:600;color:var(--gold-dark)}
+.letters span.empty{color:transparent;border-style:dashed}
+.letters span.new{animation:mburst 1.2s ease}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.order{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pick button,.order button{position:relative;aspect-ratio:1;background:#fff;padding:5px;box-shadow:0 4px 12px rgba(40,30,20,.22)}
+.order button .badge{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;background:var(--velvet);color:#fff;font-family:var(--caps);font-size:12px;display:none;align-items:center;justify-content:center;z-index:2}
+.order button.sel .badge{display:flex}
+.order button.sel{outline:2px solid var(--gold)}
+.thumb{width:100%;height:100%;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:rgba(255,255,255,.9);font-family:var(--caps);font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+.ph svg{width:24px;height:24px;opacity:.85}
+.hintbox{text-align:center;margin-top:14px}
+.hintbox .txt{display:none;font-style:italic;color:var(--ink-soft);margin-top:6px}
+.hintbox.open .txt{display:block}
+.quiet{font-family:var(--caps);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);text-decoration:underline;text-underline-offset:4px;padding:10px}
+.earned{text-align:center}
+.earned .big{font-size:80px;font-weight:600;line-height:1;margin:10px 0;background:linear-gradient(180deg,#f3e2b4,#c9a45e 55%,#8a6526);-webkit-background-clip:text;background-clip:text;color:transparent}
+.shake{animation:shake .5s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.padlock{width:120px;height:140px;margin:6px auto 22px;position:relative}
+.shackle{position:absolute;left:24px;top:4px;width:72px;height:74px;border:11px solid #b38c4b;border-bottom:0;border-radius:42px 42px 0 0;transition:transform .9s cubic-bezier(.3,1.4,.5,1);transform-origin:84% 100%}
+.lockbody{position:absolute;bottom:0;left:0;right:0;height:82px;border-radius:12px;background:linear-gradient(160deg,#f0dca8,#c6a15b 45%,#8e6b30);box-shadow:0 10px 20px rgba(40,30,20,.35),inset 0 2px 0 rgba(255,255,255,.4)}
+.lockbody:after{content:"";position:absolute;left:50%;top:26px;width:12px;height:26px;margin-left:-6px;background:#3a2a1a;border-radius:6px 6px 2px 2px}
+.padlock.open .shackle{transform:translateY(-26px) rotate(-22deg)}
+.dials{display:flex;gap:8px;justify-content:center;margin-bottom:22px}
+.dial{width:54px;display:flex;flex-direction:column;align-items:center;border:1px solid rgba(201,164,94,.6);background:#fffdf8}
+.dial button{width:100%;height:36px;color:var(--gold-dark);font-size:14px}
+.dial .ch{font-size:32px;font-weight:600;height:46px;display:flex;align-items:center;justify-content:center;border-top:1px solid rgba(201,164,94,.3);border-bottom:1px solid rgba(201,164,94,.3);width:100%}
+.giftbox{width:150px;height:140px;margin:56px auto 18px;position:relative}
+.giftbox .b{position:absolute;bottom:0;left:10px;right:10px;height:96px;background:linear-gradient(160deg,#fbf6ec,#e7d9bf);box-shadow:0 14px 28px rgba(40,30,20,.3)}
+.giftbox .lid{position:absolute;bottom:90px;left:2px;right:2px;height:28px;background:linear-gradient(160deg,#fffaf0,#efe3cb);box-shadow:0 3px 6px rgba(40,30,20,.2);animation:lift 1.6s ease .3s both}
+.giftbox .rv{position:absolute;left:50%;width:16px;margin-left:-8px;background:var(--velvet);top:0;bottom:0}
+.giftbox .rh{position:absolute;top:50%;height:14px;margin-top:-7px;left:0;right:0;background:var(--velvet)}
+.giftbox .bow{position:absolute;left:50%;bottom:112px;width:70px;height:34px;margin-left:-35px;animation:lift 1.6s ease .3s both}
+.giftbox .bow:before,.giftbox .bow:after{content:"";position:absolute;bottom:0;width:32px;height:28px;border:6px solid var(--velvet);border-radius:50% 50% 50% 0}
+.giftbox .bow:before{left:0;transform:rotate(-16deg)}.giftbox .bow:after{right:0;border-radius:50% 50% 0 50%;transform:rotate(16deg)}
+.giftbox .glow{position:absolute;left:50%;bottom:100px;width:8px;height:8px;margin-left:-4px;border-radius:50%;box-shadow:0 0 50px 30px rgba(243,226,180,.75);animation:fadein 2s ease .6s both}
+@keyframes lift{0%{transform:none}60%{transform:translateY(-26px) rotate(-6deg)}100%{transform:translateY(-14px) rotate(-3deg)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.gtitle{font-family:var(--script);font-size:56px;line-height:1.1;color:var(--velvet)}
+.which{font-size:24px;font-style:italic;line-height:1.4;margin:6px 0 10px}
+.gnote{color:var(--ink-soft);font-size:18px;line-height:1.5;margin:0 0 24px}
+.rule2{display:flex;align-items:center;gap:10px;justify-content:center;margin:14px auto}
+.rule2:before,.rule2:after{content:"";height:1px;width:56px;background:linear-gradient(90deg,transparent,var(--gold))}
+.rule2:after{transform:scaleX(-1)}
+.rule2 i{width:5px;height:5px;transform:rotate(45deg);background:var(--gold);display:block}
+
+/* ---------- a wrong answer: small and quick ---------- */
+#almost{position:fixed;left:50%;top:40%;z-index:25;transform:translate(-50%,-50%) scale(.96);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+  background:rgba(20,26,40,.88);color:#fff6e6;font-family:var(--serif);font-style:italic;font-size:22px;padding:12px 22px;border:1px solid rgba(201,164,94,.5);white-space:nowrap}
+#almost.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.quake{animation:quake .35s ease}
+@keyframes quake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* ---------- the city behind each game ---------- */
+#city{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+#act4 .inner{position:relative;z-index:1;padding-top:31svh}
+#cityPhoto{position:fixed;inset:0;z-index:0;background-size:cover;background-position:center top;display:none}
+#cityPhoto:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,14,0) 30%,rgba(10,10,14,.35) 55%,rgba(10,10,14,.75) 100%)}
+#act4.photo #cityPhoto{display:block}
+/* ornaments background: the sharp picture across the top at its natural sharpness, a softened copy filling the rest */
+#cityPhoto.xmas{background:url(img/xmas-top.png) center top/100% auto no-repeat,url(img/xmas-soft.jpg) center/cover #0d241f}
+@media (min-aspect-ratio:4/3){#cityPhoto.xmas{background:url(img/xmas.jpg) center/cover #0d241f}}
+#act4.photo #city{display:none}
+#act4.photo .inner{padding-top:46svh}
+#act4.photo .toMap{text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.tw{animation:tw 1.1s ease-in-out infinite;opacity:0}
+@keyframes tw{0%,100%{opacity:0}50%{opacity:1}}
+.cityname{position:absolute;z-index:1;left:0;right:0;top:calc(env(safe-area-inset-top) + 16px);text-align:center;color:var(--gold-light);opacity:.85;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 60px);transform:translateX(-50%) translateY(160px);background:var(--ivory);color:var(--ink);padding:12px 20px;font-style:italic;font-size:17px;z-index:40;transition:transform .45s;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ---------- games II–V ---------- */
+.dial{flex:1 1 0;min-width:0;max-width:54px}
+.dials{gap:5px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;padding:13px 14px;border:1px solid rgba(155,122,62,.35);background:rgba(255,255,255,.55);font-size:19px;font-family:var(--serif);transition:all .35s;width:100%}
+.opt .k{width:30px;height:30px;flex:none;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--caps);font-size:11px;color:var(--gold-dark)}
+.opt.right{border-color:#6f8f7b;background:#edf2ec}.opt.right .k{background:#6f8f7b;border-color:#6f8f7b;color:#fff}
+.opt.wrong{border-color:var(--velvet);background:#f6e9ea}.opt.wrong .k{background:var(--velvet);border-color:var(--velvet);color:#fff}
+.pics{display:grid;gap:14px}
+.pic{position:relative}
+.pic .tag{position:absolute;left:10px;top:8px;z-index:2;color:#fff;background:rgba(20,24,36,.6);padding:3px 8px;font-size:9px}
+.pic svg{display:block;width:100%;height:auto;box-shadow:0 8px 20px rgba(40,30,20,.25)}
+.ring{fill:none;stroke:var(--gold);stroke-width:2.2;stroke-dasharray:120;stroke-dashoffset:120;animation:draw .8s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.miss{fill:none;stroke:rgba(158,22,34,.85);stroke-width:1.5;animation:miss .6s ease forwards}
+.miss{transform-box:fill-box;transform-origin:center}
+@keyframes miss{0%{transform:scale(.25);opacity:1}100%{transform:scale(1.4);opacity:0}}
+.hintc{fill:rgba(243,223,174,.35);stroke:var(--gold);stroke-width:1;animation:hint 1.8s ease forwards}
+@keyframes hint{0%,100%{opacity:0}30%,70%{opacity:1}}
+.lives{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.lives i{width:9px;height:9px;transform:rotate(45deg);background:var(--gold)}
+.lives i.lost{background:transparent;border:1px solid rgba(155,122,62,.5)}
+.board{position:relative;width:100%;aspect-ratio:1;background:#1a2438;box-shadow:0 14px 30px rgba(40,30,20,.35);touch-action:manipulation}
+.tile{position:absolute;left:0;top:0;width:25%;height:25%;overflow:hidden;transition:transform .45s cubic-bezier(.3,.8,.3,1);cursor:pointer;box-shadow:inset 0 0 0 .5px rgba(255,250,242,.6);z-index:1}
+.tile.sel{z-index:3;box-shadow:inset 0 0 0 3px var(--gold),0 8px 20px rgba(0,0,0,.4)}
+.tile .full{position:absolute;width:400%;height:400%;pointer-events:none}
+.full img,.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.codeband{position:absolute;left:0;right:0;top:58%;text-align:center;padding:6px 0;background:rgba(255,250,242,.85);font-size:30px;letter-spacing:.3em;font-weight:600;color:var(--velvet)}
+.board.solved .tile{box-shadow:none}
+.peek{position:absolute;inset:0;z-index:5;opacity:0;pointer-events:none;transition:opacity .4s}
+.peek.on{opacity:1}.peek img{width:100%;height:100%;object-fit:cover}
+.tools{display:flex;flex-direction:column;align-items:center;margin-top:10px}
+#photoAgain{position:fixed;inset:0;z-index:26;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(8,14,26,.85)}
+#photoAgain.on{display:flex}
+#photoAgain .frame{position:relative;width:min(86vw,380px);aspect-ratio:1;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+#noteModal{position:fixed;inset:0;z-index:24;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(8,14,26,.6);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#noteModal.on{display:flex}
+.env5{position:relative;width:220px;height:140px;margin:34px auto 10px}
+.env5 .eb{position:absolute;inset:0;background:#e6d3b3;box-shadow:0 16px 30px rgba(40,30,20,.3)}
+.env5 .ef{position:absolute;inset:0;background:linear-gradient(180deg,#f2e7d3,#e4d2b2);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+.env5 .flap{position:absolute;left:0;right:0;top:0;height:82px;background:linear-gradient(180deg,#ecdcbf,#d9c39b);clip-path:polygon(0 0,100% 0,50% 100%)}
+.env5 .wax{position:absolute;left:50%;top:60px;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#c22433,var(--velvet) 60%,#5e0a12);color:#f6d6cf;font-family:var(--script);font-size:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+/* ---------- the ending ---------- */
+#act5{background:#070d18}
+#endSlides .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s}
+#endSlides .slide.on{opacity:1}
+#endSlides{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;transition:opacity 1.6s}
+#endSlides.gone{opacity:0;pointer-events:none}
+#endSlides .pile{position:relative}
+#endSlides .print{position:absolute;padding:8px;background:#fbf7ef;box-shadow:0 14px 40px rgba(0,0,0,.55);opacity:0;transform:translateY(40px) rotate(var(--r)) scale(.96);transition:opacity 1.1s ease,transform 1.3s cubic-bezier(.2,.7,.2,1)}
+#endSlides .print.in{opacity:1;transform:translateY(0) rotate(var(--r)) scale(1)}
+#endSlides .print img{display:block;width:100%;height:auto}
+.endLetter{margin-top:30px;color:#f6efe2;font-family:var(--serif);font-style:italic;font-size:22px}
+.endLetter .env5{margin:0 auto 12px;transform:scale(.8)}
+.endLetter .sub{font-size:16px;opacity:.7;margin-top:-10px}
+#endSlides .bgb{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(26px) brightness(.45)}
+#endSlides .kb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:6vh 4vw}
+#endSlides .slide.on .kb{animation:kb 4.2s ease-out forwards}
+@keyframes kb{from{transform:scale(.97)}to{transform:scale(1.02)}}
+#endSlides img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#endFinal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;transition:opacity 2.4s;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%,rgba(255,214,150,.16),transparent 60%),linear-gradient(180deg,#070d18,#14233a 70%,#22374f)}
+#endFinal.on{opacity:1;pointer-events:auto}
+#endFinal .l1{font-family:var(--script);font-size:clamp(52px,15vw,74px);color:var(--gold-light);line-height:1.05;text-shadow:0 0 24px rgba(243,223,174,.35)}
+#endFinal .l2{font-family:var(--script);font-size:clamp(44px,13vw,64px);color:#fff4e0;line-height:1.05;margin-top:4px}
+#endFinal .sm{color:#c9cfdb;opacity:.7;margin-top:24px}
+.endstars{width:220px;height:44px;margin-bottom:22px}
+
+/* ---------- v5 additions ---------- */
+#skipOpen{position:fixed;z-index:31;right:14px;top:calc(env(safe-area-inset-top) + 14px);color:#e9e2d4;opacity:0;padding:10px 6px;transition:opacity 1.5s 3s;font-size:10px;letter-spacing:.28em}
+body.shown #skipOpen{opacity:.55}
+body.act2 #skipOpen{display:none}
+#keepBtn{position:absolute;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(env(safe-area-inset-bottom) + 60px);color:var(--gold-light);padding:10px}
+#act4.plain{background:linear-gradient(180deg,#0b1424 0%,#15253a 55%,#24384f 100%)}
+#act4.plain #city,#act4.plain #cityPhoto{display:none}
+#act4.plain .inner{padding-top:8svh}
+.helpers{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:12px}
+.helpers .skip{opacity:.7}
+.after{margin:18px auto 0;max-width:330px;font-style:italic;font-size:19px;line-height:1.5;color:var(--ink);border-top:1px solid rgba(201,164,94,.4);padding-top:14px}
+.riddle.q{font-style:normal;font-weight:500}
+.pick button.ok{outline:3px solid #6f8f7b}
+.slots{display:flex;justify-content:center;gap:5px;margin:0 0 16px}
+.slot{flex:1 1 0;max-width:42px;height:50px;border:1px solid rgba(201,164,94,.7);background:#fffdf8;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:26px;font-weight:600;color:var(--ink)}
+.slot.full{background:#fbf3e1}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 10px}
+.tile2{width:46px;height:52px;background:linear-gradient(160deg,#f6e2a2,#c89a45);color:#3a2a10;font-family:var(--serif);font-size:26px;font-weight:600;box-shadow:0 3px 0 #8a6526,0 6px 12px rgba(40,30,20,.2);transition:opacity .2s,transform .15s}
+.tile2:active{transform:translateY(2px)}
+.tile2.used{opacity:.15;pointer-events:none}
+.keypad{display:grid;grid-template-columns:repeat(3,64px);gap:10px;justify-content:center;margin:4px 0 6px}
+.keypad button{height:52px;border:1px solid rgba(201,164,94,.6);background:#fffdf8;font-family:var(--serif);font-size:24px;color:var(--ink)}
+.keypad button:active{background:#fbf3e1}
+.choices{display:grid;gap:10px}
+.choice{padding:16px 16px;border:1px solid rgba(155,122,62,.4);background:rgba(255,255,255,.55);font-family:var(--serif);font-size:20px;font-style:italic;color:var(--ink);text-align:center;transition:all .3s}
+.choice.chosen{border-color:var(--gold);background:#fbf1da}
+.own{display:flex;flex-direction:column;align-items:center;margin-top:14px}
+.own input{width:100%;border:0;border-bottom:1px solid var(--gold);background:transparent;font:inherit;font-size:18px;font-style:italic;text-align:center;padding:8px 4px;color:var(--ink);outline:none;border-radius:0}
+.plans{list-style:none;padding:0;margin:0}
+.plans li{display:flex;flex-direction:column;gap:2px;padding:12px 4px;border-bottom:1px solid rgba(201,164,94,.35);text-align:center}
+.plans .pq{font-family:var(--caps);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dark)}
+.plans .pa{font-size:21px;font-style:italic}
+.sect{color:var(--gold-dark);text-align:center;margin:22px 0 8px}
+.msgs p{font-style:italic;font-size:19px;line-height:1.5;margin:0;padding:12px 4px;border-bottom:1px solid rgba(201,164,94,.25);text-align:center}
+
+/* ---------- v6 ---------- */
+.hintrow{display:flex;flex-direction:column;align-items:center;margin-top:14px}
+.hintBtn[disabled]{opacity:.45;text-decoration:none}
+.hinttxt{display:none;font-style:italic;color:var(--ink-soft);margin-top:4px;text-align:center;font-size:18px}
+.hinttxt.open{display:block}
+.spic{position:relative;width:100%;box-shadow:0 8px 20px rgba(40,30,20,.25);overflow:hidden;cursor:pointer;background:#ddd}
+.spic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.spic .tag{position:absolute;left:8px;top:8px;z-index:2;color:#fff;background:rgba(20,24,36,.6);padding:3px 8px;font-size:9px}
+.spic .marks{position:absolute;inset:0;pointer-events:none}
+.spic .marks i{position:absolute;border-radius:50%;aspect-ratio:1;height:auto!important}
+.spic .marks i.ring{border:2.5px solid var(--gold);box-shadow:0 0 0 2px rgba(255,255,255,.7),0 0 10px rgba(243,223,174,.9)}
+.spic .marks i.miss{border:2px solid var(--velvet);animation:missfade .7s ease forwards}
+.spic .marks i.hintc{background:rgba(243,223,174,.35);border:1.5px solid var(--gold);animation:hintfade 1.6s ease forwards}
+@keyframes missfade{0%{opacity:1}100%{opacity:0}}
+@keyframes hintfade{0%,100%{opacity:0}25%,75%{opacity:1}}
+.hearts{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.hearts svg{width:22px;height:20px}
+.codeband{background:none!important;color:#fff!important;font-size:34px!important;text-shadow:0 2px 6px rgba(0,0,0,.85),0 0 18px rgba(0,0,0,.6)}
+.peek .count{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;background:rgba(20,26,40,.75);color:#fff6e6;display:none;align-items:center;justify-content:center;font-family:var(--serif);font-size:24px}
+.peek.full .count{display:flex}
+#toTree{position:fixed;z-index:32;left:12px;top:calc(env(safe-area-inset-top) + 12px);padding:8px 10px;font-size:9px;letter-spacing:.24em;color:#f3ecdf;background:rgba(10,16,28,.45);border:1px solid rgba(243,223,174,.35);display:none}
+body.away #toTree,body.act2 #toTree{display:block}
+#startOver{position:absolute;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(env(safe-area-inset-bottom) + 2px);color:#aab4c5;opacity:.55;font-size:9px;padding:8px}
+.pics.side{grid-template-columns:1fr 1fr;gap:6px;margin:0 -2px}
+.card:has(.pics.side){padding-left:14px;padding-right:14px}
+.pics.side .spic .tag{left:4px;top:4px;padding:2px 6px;font-size:8px}
+.pics.big{grid-template-columns:1fr;gap:12px;margin:0 -12px}
+.sizeBtn{display:block;margin:4px auto 12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dark);background:none;border:1px solid rgba(201,164,94,.5);padding:8px 14px}
+.timerbar{height:4px;background:rgba(201,164,94,.2);margin:10px 0 0;opacity:0;transition:opacity .4s}
+.timerbar.on{opacity:1}
+.timerbar i{display:block;height:100%;background:var(--gold);transform-origin:left;transform:scaleX(1)}
+.peek .count{right:50%!important;bottom:auto!important;top:12px;transform:translateX(50%);width:auto!important;padding:0 14px;border-radius:999px!important;font-size:20px!important}
+.peek .count:before{content:"Remember it · ";font-family:var(--caps);font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-right:6px}
+.starclues,.clues{list-style:none;padding:0;margin:0}
+.starclues{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.starclues li{border:1px solid rgba(201,164,94,.45);padding:8px 10px;font-style:italic;font-size:17px;text-align:center;background:rgba(255,255,255,.5)}
+.starclues li span,.clues li span{display:block;font-family:var(--caps);font-style:normal;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:2px}
+.clues li{padding:10px 4px;border-bottom:1px solid rgba(201,164,94,.3);font-size:20px;text-align:center}
+.clues li.none{font-style:italic;color:var(--ink-soft);font-size:17px}
+.guessesLeft{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px}
+.guessesLeft i{width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--gold)}
+.guessesLeft i.on{background:var(--gold)}
+.guessesLeft .caps{color:var(--ink-soft);margin-left:6px;font-size:10px}
+.tried{text-align:center;color:var(--ink-soft);font-style:italic;margin:10px 0 0}
+.choicepick{grid-template-columns:1fr 1fr!important;gap:12px!important}
+.choicepick button{aspect-ratio:auto!important;padding:18px 10px!important;display:flex;flex-direction:column;align-items:center;gap:8px;background:rgba(255,255,255,.6)!important;border:1px solid rgba(201,164,94,.5);box-shadow:none!important}
+.choicepick .ico{width:48px;height:48px;color:var(--gold-dark)}
+.choicepick .ico svg{width:100%;height:100%}
+.choicepick .lbl{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ink)}
+.gtitle{font-size:clamp(40px,12vw,56px)}
+.code4{position:absolute;inset:0;pointer-events:none}
+.code4 span{position:absolute;top:62.5%;transform:translate(-50%,-50%);font-family:var(--serif);font-weight:600;font-size:clamp(40px,12vw,56px);line-height:1;color:#fff;
+  -webkit-text-stroke:1.5px rgba(40,20,10,.85);paint-order:stroke fill;text-shadow:0 2px 8px rgba(0,0,0,.9),0 0 22px rgba(0,0,0,.7)}
+#photoAgain .frame{position:relative}
+.gallows{display:block;width:110px;height:118px;margin:14px auto 6px}
+.hmword{display:flex;justify-content:center;gap:6px;margin:4px 0 16px}
+.hmword span{flex:1 1 0;max-width:34px;height:42px;border-bottom:2px solid var(--gold);display:flex;align-items:flex-end;justify-content:center;font-family:var(--serif);font-size:28px;font-weight:600;color:var(--ink)}
+.keys{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.keys button{height:40px;border:1px solid rgba(201,164,94,.55);background:#fffdf8;font-family:var(--serif);font-size:19px;color:var(--ink)}
+.keys button.hit{background:#edf2ec;border-color:#6f8f7b;color:#6f8f7b}
+.keys button.miss{background:#f6e9ea;border-color:var(--velvet);color:var(--velvet);opacity:.6}
+#frozen{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:30px;background:rgba(8,12,22,.92)}
+#frozen.on{display:flex}
+#frozen .fz{max-width:380px;text-align:center}
+#frozen p{color:#f6efe2;font-family:var(--serif);font-style:italic;font-size:25px;line-height:1.45;margin:16px 0 26px}
+#frozen p.joke{color:var(--gold-light);font-size:27px}
+.wgrid{display:flex;flex-direction:column;gap:6px;align-items:center;margin:6px 0 16px}
+.wrow{display:flex;gap:5px;justify-content:center;width:100%}
+.wrow span{flex:1 1 0;max-width:38px;height:42px;border:1px solid rgba(201,164,94,.6);background:#fffdf8;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:24px;font-weight:600;color:var(--ink)}
+.wrow span.caret{border-color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold)}
+.wrow span.ok,.keys button.ok{background:#6f9a7c;border-color:#6f9a7c;color:#fff}
+.wrow span.near,.keys button.near{background:#d8b14f;border-color:#d8b14f;color:#fff}
+.wrow span.no,.keys button.no{background:#c9c2b8;border-color:#c9c2b8;color:#fff}
+.keys button.wide{grid-column:span 2}
+.wmsg{min-height:20px;text-align:center;font-style:italic;color:var(--velvet);font-size:17px;margin:-8px 0 8px}
+.howto{padding-left:20px;margin:6px 0 0;font-size:18px;line-height:1.5}
+.howto li{margin-bottom:12px}
+.wrow.demo{justify-content:flex-start;margin:8px 0}
+.wrow.demo span{max-width:34px;height:36px;font-size:20px}
+.leg{display:flex;align-items:center;gap:8px;font-size:16px;font-style:italic;color:var(--ink-soft)}
+.leg i{width:14px;height:14px;display:inline-block}
+.leg i.ok{background:#6f9a7c}.leg i.near{background:#d8b14f}.leg i.no{background:#c9c2b8}
+.pick button.bad{outline:3px solid var(--velvet)}
+#musicBtn,#soundHint{display:none!important}
+#lDear{font-size:clamp(34px,10.5vw,46px);line-height:1.1}
+.orbit{position:relative;width:150px;height:150px;margin:0 auto 8px}
+.orbit .path{position:absolute;inset:38px;border:1px dashed rgba(201,164,94,.45);border-radius:50%}
+.orbit .arm{position:absolute;inset:0;animation:orbit 7s linear infinite}
+.orbit b{position:absolute;top:50%;border-radius:50%;background:radial-gradient(circle,#fffaf0 0 30%,#f3dfae 55%,rgba(243,223,174,0) 72%)}
+.orbit .s1{left:28px;width:30px;height:30px;margin-top:-15px;box-shadow:0 0 18px 6px rgba(243,223,174,.55)}
+.orbit .s2{right:32px;width:20px;height:20px;margin-top:-10px;box-shadow:0 0 14px 4px rgba(180,200,255,.45);background:radial-gradient(circle,#fff 0 30%,#cfdcff 55%,rgba(207,220,255,0) 72%)}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.orbit .arm{animation-duration:30s}}
+</style>
+</head>
+<body>
+<div id="act1">
+  <div id="night"></div>
+  <canvas id="bokeh"></canvas>
+  <div class="for"><div class="caps">Christmas 2026</div><div class="name" id="forName"></div></div>
+  <div id="treeWrap"><svg id="tree" viewBox="0 -50 400 650" xmlns="http://www.w3.org/2000/svg"></svg></div>
+</div>
+
+<div id="act2">
+  <svg id="moonScene" viewBox="0 0 400 800" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div id="letterScroll">
+    <div class="spacer"></div>
+    <article class="letter">
+      <div class="ar fade" id="lAr"></div>
+      <div class="top caps fade">Welcome</div>
+      <div class="dear fade" id="lDear"></div>
+      <div id="lBody"></div>
+      <div class="five fade" id="five"></div>
+      <div class="sign fade" id="lSign"></div>
+      <div class="cta fade"><button class="btn" id="beginBtn"></button></div>
+    </article>
+    <div style="text-align:center;margin-top:22px"><button id="replay" class="caps">↺ Replay the opening</button></div>
+  </div>
+  <div class="scrollhint caps" id="scrollHint">Scroll to read ↓</div>
+</div>
+
+
+<button id="skipOpen" class="caps">Skip ›</button>
+<button id="toTree" class="caps">↺ The tree</button>
+<div class="scene" id="act3">
+  <svg id="mapSvg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="maphead"><div class="caps">Your path</div><div class="s">Five stars to light</div></div>
+  <div class="maptip caps" id="mapTip">Touch the shining star</div>
+  <button id="keepBtn" class="caps" style="display:none">Keepsakes ✦</button>
+  <button id="startOver" class="caps startOver">Start everything over</button>
+</div>
+<div class="scene" id="act4">
+  <svg id="city" viewBox="0 0 400 800" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div id="cityPhoto"></div>
+  <div class="inner"><button class="toMap caps" id="toMap">← The stars</button>
+  <div class="card" id="gameCard"></div></div>
+</div>
+<div id="almost">Almost. Try again.</div>
+<div class="scene" id="act5">
+  <div id="endSlides"></div>
+  <div id="endFinal">
+    <svg class="endstars" viewBox="0 0 200 40"></svg>
+    <div class="l1" id="endL1"></div><div class="l2" id="endL2"></div>
+    <div class="caps sm" id="endSm"></div>
+    <div class="endLetter"><div class="env5"><div class="eb"></div><div class="ef"></div><div class="flap"></div><div class="wax" id="endWax"></div></div>
+      <p>Now, open your letter. 🤍</p><p class="sub">Take all the time you need.</p></div>
+    <button class="quiet" id="endKeep" style="color:#f3dfae;margin-top:30px">Keepsakes</button>
+    <button class="quiet" id="endAgain" style="color:#e9e2d4">See the stars again</button>
+    <button class="quiet startOver" style="color:#aab4c5;font-size:10px;opacity:.7;margin-top:6px">Start everything over</button>
+  </div>
+</div>
+<div id="noteModal"><div class="card" id="noteInner" style="text-align:center;max-width:380px"></div></div>
+<div id="photoAgain"></div>
+<div id="frozen"></div>
+<div class="toast" id="toast"></div>
+<canvas id="snow"></canvas>
+<div id="flare"></div>
+<div id="whiteout"></div>
+<button id="musicBtn" aria-label="Music">
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg>
+</button>
+<div id="soundHint" class="caps">Touch the screen for music</div>
+
+<script src="words.js"></script>
+<script>
+/* =====================================================================
+   ✏️  CONTENT — the words of the opening (you will rewrite these)
+   ===================================================================== */
+const CONTENT = {
+  friendName: "Jouly",
+  greetingArabic: "ميلاد مجيد",
+  dear: "Merry Christmas, Jouly!",
+  welcome: [
+    "Before you open your presents, there's a little adventure waiting for you.",
+    "Five stars, five challenges, and a few surprises along the way. Some might remind you of our memories, while others might make you wonder what on earth I was thinking.",
+    "I know how much you love experiences, so I wanted to create one just for you — something we could share even when we're not together.",
+    "Take your time, enjoy every little moment, and don't take the rules too seriously."
+  ],
+  sign: "With love,\nYour friend, Carla 🤍",
+  beginButton: "Let the games begin",
+  music: false
+};
+
+/* =====================================================================
+   ⚙️  ENGINE
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const DPR = Math.min(window.devicePixelRatio || 1, 2);   // keeps the snow light on iPhones
+let seed = 20261225;
+const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const R = (a, b) => a + rnd() * (b - a);
+const f1 = v => v.toFixed(1);
+$("#forName").textContent = "for " + CONTENT.friendName;
+
+/* ---------- the tree ---------- */
+const CX = 200, TIERS = 11;
+const tierOf = t => { const by = 112 + t * 41.5, hw = 18 + t * 17.6, ty = by - 58 - t * 3.2; return { by, hw, ty }; };
+function scallop(ty, by, hw, n, shoulder = .32) {
+  const lx = CX - hw, segs = [];
+  let d = `M${CX} ${f1(ty)} Q${f1(CX - hw * shoulder)} ${f1(ty + (by - ty) * .55)} ${f1(lx)} ${f1(by - 6)}`, ya = by - 6;
+  for (let i = 1; i <= n; i++) {
+    const xa = lx + 2 * hw * (i - 1) / n, xb = lx + 2 * hw * i / n, yb = i === n ? by - 6 : by - 4 + R(-3, 3), dep = R(8, 15), w = xb - xa;
+    d += ` C${f1(xa + w * .15)} ${f1(ya + dep * 1.3)} ${f1(xb - w * .15)} ${f1(yb + dep * 1.3)} ${f1(xb)} ${f1(yb)}`;
+    segs.push({ xa, ya, xb, yb, dep, w }); ya = yb;
+  }
+  d += ` Q${f1(CX + hw * shoulder)} ${f1(ty + (by - ty) * .55)} ${CX} ${f1(ty)}Z`;
+  return { d, segs };
+}
+function fringeOf(segs, dens = 1.4, lenA = 3, lenB = 8) {
+  let s = "";
+  segs.forEach(({ xa, ya, xb, yb, dep, w }) => {
+    for (let k = 0; k < Math.round(w / dens); k++) {
+      const u = rnd(), x = xa + w * u, y = ya + (yb - ya) * u + dep * .97 * Math.sin(Math.PI * u) - R(0, 2.5), sd = Math.sign(x - CX) || 1;
+      s += `M${f1(x)} ${f1(y)}l${f1(sd * R(.2, 2.4))} ${f1(R(lenA, lenB))}`;
+    }
+  });
+  return s;
+}
+function needles(ty, by, hw, cnt, col, op, w = .8) {
+  let s = "";
+  for (let i = 0; i < cnt; i++) {
+    const v = Math.sqrt(rnd()), u = R(-1, 1) * v, x = CX + u * hw * .97, y = ty + v * (by - ty) + R(-2, 7);
+    const sd = Math.sign(u || 1), L = R(4, 10), a = Math.atan2(R(.5, 1.3), sd * R(.8, 1.8));
+    s += `M${f1(x)} ${f1(y)}l${f1(Math.cos(a) * L)} ${f1(Math.sin(a) * L)}`;
+  }
+  return `<path d="${s}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${op}"/>`;
+}
+function buildTree() {
+  const svg = $("#tree");
+  let defs = `<defs>
+    <linearGradient id="gFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e6346"/><stop offset=".5" stop-color="#1e4832"/><stop offset="1" stop-color="#123020"/></linearGradient>
+    <linearGradient id="gInner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a7556"/><stop offset="1" stop-color="#1d4631"/></linearGradient>
+    <linearGradient id="gShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#04100a" stop-opacity=".6"/><stop offset=".33" stop-color="#04100a" stop-opacity="0"/><stop offset=".72" stop-color="#04100a" stop-opacity="0"/><stop offset="1" stop-color="#04100a" stop-opacity=".65"/></linearGradient>
+    <radialGradient id="gHalo"><stop offset="0" stop-color="#fff6d6"/><stop offset=".25" stop-color="#ffe3a0" stop-opacity=".75"/><stop offset="1" stop-color="#ffcf73" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gAmb"><stop offset="0" stop-color="#ffd58f" stop-opacity=".5"/><stop offset=".6" stop-color="#ffc56b" stop-opacity=".1"/><stop offset="1" stop-color="#ffc56b" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gVelvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c62636"/><stop offset=".6" stop-color="#9e1622"/><stop offset="1" stop-color="#6a0a13"/></linearGradient>
+    <radialGradient id="gBauble" cx=".35" cy=".3"><stop offset="0" stop-color="#fff4cf"/><stop offset=".35" stop-color="#d8b062"/><stop offset="1" stop-color="#7a5a24"/></radialGradient>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a2"/><stop offset=".45" stop-color="#c89a45"/><stop offset=".7" stop-color="#e7c574"/><stop offset="1" stop-color="#8a6526"/></linearGradient>
+    <linearGradient id="gSweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="gCore"><stop offset="0" stop-color="#ffffff"/><stop offset=".18" stop-color="#fffbe8"/><stop offset=".45" stop-color="#ffe2a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6dc" stop-opacity=".9"/><stop offset=".5" stop-color="#e8eefc" stop-opacity=".25"/><stop offset="1" stop-color="#e8eefc" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gFlareV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gFlareH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <filter id="snowf"><feGaussianBlur stdDeviation=".45"/></filter>
+    <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+    <filter id="blur1"><feGaussianBlur stdDeviation=".9"/></filter>
+    <clipPath id="starClip"><path id="starPathClip"/></clipPath>
+  </defs>`;
+  let g = `<ellipse id="ambient" cx="200" cy="310" rx="250" ry="300" fill="url(#gAmb)"/>`;
+  g += `<rect x="189" y="${tierOf(TIERS - 1).by - 24}" width="22" height="70" fill="#2a1c12"/>`;
+  const rows = [];
+  for (let t = TIERS - 1; t >= 0; t--) {
+    const { by, hw, ty } = tierOf(t), n = 3 + Math.round(t * .85);
+    const back = scallop(ty + 4, by + 6, hw * 1.08, n + 1, .3);
+    g += `<path d="${back.d}" fill="#0a1d14"/>`;
+    g += `<path d="${fringeOf(back.segs, 1.6, 3, 7)}" stroke="#0a1d14" stroke-width="1.1" stroke-linecap="round"/>`;
+    const front = scallop(ty, by, hw, n);
+    g += `<path d="${front.d}" fill="url(#gFill)"/>`;
+    g += needles(ty, by, hw, 120 + t * 46, "#0c2318", .6, .9);
+    // inner layers of branches, for depth
+    const layers = t < 2 ? 0 : t < 6 ? 1 : 2;
+    for (let j = 1; j <= layers; j++) {
+      const k = j === 1 ? .55 : .78, ib = ty + (by - ty) * k, ihw = hw * k * .92;
+      const inner = scallop(ty + 2, ib, ihw, Math.max(2, Math.round(n * k)), .3);
+      g += `<path d="${inner.d}" fill="url(#gInner)" opacity=".55"/>`;
+      g += `<path d="${fringeOf(inner.segs, 1.5, 2.5, 6)}" stroke="#0e2a1c" stroke-width=".9" stroke-linecap="round"/>`;
+      let sn = ""; inner.segs.forEach(({ xa, xb, ya, yb, dep, w }) => { if (rnd() < .6) sn += `<ellipse cx="${f1((xa + xb) / 2 + R(-w * .15, w * .15))}" cy="${f1((ya + yb) / 2 + dep * .97 - R(3, 6))}" rx="${f1(w * R(.12, .26))}" ry="${f1(R(.9, 1.8))}"/>`; });
+      g += `<g fill="#e9f0f4" filter="url(#snowf)" opacity=".75">${sn}</g>`;
+    }
+    g += needles(ty, by, hw, 110 + t * 44, "#3f7d5d", .55);
+    g += needles(ty, by * .5 + ty * .5, hw * .7, 30 + t * 10, "#5c9a77", .4, .6);
+    g += `<path d="${fringeOf(front.segs)}" stroke="#163a28" stroke-width="1" stroke-linecap="round"/>`;
+    g += `<path d="${fringeOf(front.segs, 2.2, 2, 5)}" stroke="#3f7d5d" stroke-width=".55" stroke-linecap="round" opacity=".7"/>`;
+    g += `<path d="${front.d}" fill="url(#gShade)"/>`;
+    let sn = "";
+    front.segs.forEach(({ xa, xb, ya, yb, dep, w }) => { if (rnd() < .6) sn += `<ellipse cx="${f1((xa + xb) / 2 + R(-w * .12, w * .12))}" cy="${f1((ya + yb) / 2 + dep * .97 - R(3, 7))}" rx="${f1(w * R(.16, .34))}" ry="${f1(R(1.2, 2.4))}" opacity="${R(.55, .95).toFixed(2)}"/>`; });
+    for (let i = 0; i < 6 + t * 3; i++) { const v = R(.3, .95), u = R(-.9, .9) * v; sn += `<ellipse cx="${f1(CX + u * hw)}" cy="${f1(ty + v * (by - ty))}" rx="${f1(R(1.5, 5))}" ry="${f1(R(.7, 1.5))}" opacity="${R(.4, .85).toFixed(2)}"/>`; }
+    g += `<g fill="#eef4f7" filter="url(#snowf)">${sn}</g>`;
+    rows[t] = { by, hw, ty };
+  }
+  // gold baubles
+  for (let i = 0; i < 18; i++) {
+    const t = 2 + Math.floor(rnd() * (TIERS - 2)), { by, hw, ty } = rows[t], v = R(.45, .85), x = CX + R(-.8, .8) * hw * v, y = ty + v * (by - ty), r = R(3.2, 4.6);
+    g += `<g class="bauble"><line x1="${f1(x)}" y1="${f1(y - r - 3)}" x2="${f1(x)}" y2="${f1(y - r)}" stroke="#c9a45e" stroke-width=".5"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="url(#gBauble)"/></g>`;
+  }
+  // lights
+  const lights = []; let wires = "";
+  for (let k = TIERS - 1; k >= 0; k--) {
+    const { by, hw } = rows[k], yc = by - 22, half = hw * .76, count = k === 0 ? 3 : Math.round(4 + k * 1.7), pts = [];
+    for (let i = 0; i < count; i++) { const f = count === 1 ? 0 : -1 + 2 * i / (count - 1); pts.push([CX + f * half, yc - 8 + 12 * (1 - f * f) + R(-1.5, 1.5) + (k === 0 ? 4 : 0)]); }
+    if ((TIERS - 1 - k) % 2) pts.reverse();
+    wires += `<path class="wire" d="M${pts.map(p => p.map(f1).join(" ")).join(" L")}"/>`;
+    lights.push(...pts);
+  }
+  g += wires;
+  // velvet bows
+  [[1, .3], [2, -.5], [3, .5], [4, -.15], [5, .62], [6, -.62], [7, .18], [8, -.45], [9, .55], [10, -.72], [10, .12]].forEach(([t, f]) => {
+    const { by, hw } = rows[t], x = CX + f * hw * .72, y = by - 42 + R(-3, 3), s = .55 + t * .03;
+    g += `<g transform="translate(${f1(x)} ${f1(y)}) scale(${s.toFixed(2)}) rotate(${R(-8, 8).toFixed(0)})" fill="url(#gVelvet)" stroke="#5a0710" stroke-width=".6">
+      <path d="M-2 2 L-9 22 L-5 19 L-3 24 L1 3Z"/><path d="M2 2 L9 22 L5 19 L3 24 L-1 3Z"/>
+      <path d="M0 0 C-5 -11 -23 -14 -21 -1 C-19 9 -6 6 0 0Z"/><path d="M0 0 C5 -11 23 -14 21 -1 C19 9 6 6 0 0Z"/>
+      <path d="M-14 -4 C-11 -2 -6 -1 -2 0M14 -4 C11 -2 6 -1 2 0" stroke="#de5562" stroke-width=".8" fill="none" opacity=".6"/>
+      <ellipse cx="0" cy="0" rx="3.6" ry="3.2" fill="#8a101b"/></g>`;
+  });
+  g += `<g>${lights.map(([x, y]) => `<g class="bulb" style="--tw:${R(2.4, 4.6).toFixed(1)}s;--td:${R(0, 2).toFixed(1)}s"><circle class="halo" cx="${f1(x)}" cy="${f1(y)}" r="${f1(R(9, 13))}" fill="url(#gHalo)"/><circle class="core" cx="${f1(x)}" cy="${f1(y)}" r="${f1(R(1.8, 2.4))}"/></g>`).join("")}</g>`;
+
+  // the embroidered eight-point star
+  const sy = rows[0].ty - 16, pts = [], LEN = [50, 22, 40, 22, 46, 22, 40, 22];   // up, diag, right, diag, down, diag, left, diag
+  for (let i = 0; i < 8; i++) {
+    const a = -Math.PI / 2 + i * Math.PI / 4;
+    pts.push([CX + Math.cos(a) * LEN[i], sy + Math.sin(a) * LEN[i]]);
+    const b = a + Math.PI / 8, rin = 6.5; pts.push([CX + Math.cos(b) * rin, sy + Math.sin(b) * rin]);
+  }
+  const starD = "M" + pts.map(p => p.map(f1).join(" ")).join(" L") + "Z";
+  let threads = "";
+  for (let i = 0; i < 8; i++) {
+    const a = -Math.PI / 2 + i * Math.PI / 4, L = LEN[i];
+    for (let k = -3; k <= 3; k++) { const off = k * .9, nx = -Math.sin(a) * off, ny = Math.cos(a) * off; threads += `M${f1(CX + nx * 1.3)} ${f1(sy + ny * 1.3)} L${f1(CX + Math.cos(a) * L * (1 - Math.abs(k) * .09) + nx * .15)} ${f1(sy + Math.sin(a) * L * (1 - Math.abs(k) * .09) + ny * .15)}`; }
+  }
+  let seams = ""; for (let i = 0; i < 8; i++) { const a = -Math.PI / 2 + i * Math.PI / 4 + Math.PI / 8; seams += `M${CX} ${f1(sy)} L${f1(CX + Math.cos(a) * 6.5)} ${f1(sy + Math.sin(a) * 6.5)}`; }
+  g += `<g id="ornament">
+      <path d="${starD}" fill="#7a5a24" transform="translate(1.2 1.6)" opacity=".5" filter="url(#blur1)"/>
+      <path d="${starD}" fill="url(#gGold)" stroke="#8a6526" stroke-width=".7"/>
+      <path d="${threads}" stroke="#fff1c2" stroke-width=".35" opacity=".55" clip-path="url(#starClip)"/>
+      <path d="${threads}" stroke="#8a6526" stroke-width=".3" opacity=".45" transform="translate(.35 .35)" clip-path="url(#starClip)"/>
+      <path d="${seams}" stroke="#7a5a24" stroke-width=".6" opacity=".6"/>
+      <g clip-path="url(#starClip)"><rect class="shine" x="${CX - 40}" y="${f1(sy - 55)}" width="30" height="110" fill="url(#gSweep)" transform="rotate(20 ${CX} ${f1(sy)})"/></g>
+    </g>`;
+  // the real star: a bright core, cross flares and a beam of light
+  g += `<g id="realStar">
+      <rect class="beam" x="${CX - 5}" y="${f1(sy)}" width="10" height="560" fill="url(#gBeam)" filter="url(#blur2)"/>
+      <circle class="pulse" cx="${CX}" cy="${f1(sy)}" r="120" fill="url(#gCore)" opacity=".55"/>
+      <g class="flares">
+        <path d="M${CX} ${f1(sy - 140)} L${CX + 2.2} ${f1(sy)} L${CX} ${f1(sy + 150)} L${CX - 2.2} ${f1(sy)}Z" fill="url(#gFlareV)"/>
+        <path d="M${CX - 120} ${f1(sy)} L${CX} ${f1(sy - 2)} L${CX + 120} ${f1(sy)} L${CX} ${f1(sy + 2)}Z" fill="url(#gFlareH)"/>
+        <g opacity=".7">${[45, 135].map(r => `<path transform="rotate(${r} ${CX} ${f1(sy)})" d="M${CX} ${f1(sy - 60)} L${CX + 1.4} ${f1(sy)} L${CX} ${f1(sy + 60)} L${CX - 1.4} ${f1(sy)}Z" fill="url(#gFlareV)"/>`).join("")}</g>
+        <g opacity=".35">${[22.5, 67.5, 112.5, 157.5].map(r => `<path transform="rotate(${r} ${CX} ${f1(sy)})" d="M${CX} ${f1(sy - 38)} L${CX + .9} ${f1(sy)} L${CX} ${f1(sy + 38)} L${CX - .9} ${f1(sy)}Z" fill="url(#gFlareV)"/>`).join("")}</g>
+      </g>
+      <circle class="pulse" cx="${CX}" cy="${f1(sy)}" r="34" fill="url(#gCore)"/>
+      <circle cx="${CX}" cy="${f1(sy)}" r="5" fill="#fff"/>
+    </g>`;
+  g += `<path d="M-220 560 C-40 518 90 542 200 530 C320 518 420 542 620 522 L620 700 L-220 700Z" fill="#d9e3ec"/>
+        <path d="M-220 576 C0 550 140 568 260 558 C380 548 480 568 620 554 L620 700 L-220 700Z" fill="#eff4f7"/>`;
+  svg.innerHTML = defs + g;
+  $("#starPathClip").setAttribute("d", starD);
+  return { star: [CX, sy] };
+}
+const TREE = buildTree();
+
+/* ---------- the moon scene ---------- */
+function buildMoon() {                               // your photo of the moon and the sleigh
+  $("#moonScene").style.display = "none";
+  const a = $("#act2"); a.style.backgroundImage = 'url("img/moon.jpg")'; a.style.backgroundSize = "cover"; a.style.backgroundPosition = "center top";
+}
+
+/* ---------- the opening sequence (runs by itself) ---------- */
+const timers = [];
+const at = (ms, fn) => { const id = setTimeout(fn, ms); timers.push(id); return id; };
+function run() {
+  Music.start();                                                   // will play once the screen is touched
+  at(500, () => document.body.classList.add("shown"));             // the tree appears out of the dark
+  let t = 500 + 2800 + 2000;                                       // …then two seconds later, the lights
+  const bulbs = [...document.querySelectorAll(".bulb")], N = bulbs.length, GAP = 35;   // one light every 35 ms
+  at(t, () => {
+    let i = 0, last = 0;
+    const step = now => {                                   // never more than one light per frame
+      if (i >= N || !timers.length) return;
+      if (now - last >= GAP) {
+        const b = bulbs[i]; b.classList.add("on", "pop"); setTimeout(() => b.classList.remove("pop"), 560);
+        const k = (i + 1) / N; $("#ambient").style.opacity = (k * .9).toFixed(2); $("#night").style.setProperty("--warm", (k * .14).toFixed(3));
+        i++; last = now;
+      }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+  t += N * GAP + 300;
+  t += 600; at(t, () => document.body.classList.add("allLit"));
+  t += 900; at(t, () => document.body.classList.add("glint"));    // a glint runs across the embroidered star
+  t += 1800; at(t, () => document.body.classList.add("real"));     // …and it becomes a real star
+  t += 3200; at(t, () => {
+    const r = document.querySelector("#realStar circle:last-child").getBoundingClientRect();
+    const f = $("#flare"); f.style.left = (r.left + r.width / 2) + "px"; f.style.top = (r.top + r.height / 2) + "px";
+    document.body.classList.add("flare");
+  });
+  t += 1600; at(t, () => document.body.classList.add("whiteout"));
+  t += 1300; at(t, () => { buildMoon(); document.body.classList.add("act2"); });
+  t += 3600; at(t, () => { document.body.classList.add("showLetter"); revealLetter(); });
+}
+function revealLetter(fast) {
+  $("#lAr").textContent = CONTENT.greetingArabic;
+  $("#lDear").textContent = CONTENT.dear;
+  $("#lBody").innerHTML = CONTENT.welcome.map(p => `<p class="fade">${p}</p>`).join("");
+  $("#lSign").innerHTML = CONTENT.sign.split("\n").join("<br>");
+  $("#beginBtn").textContent = CONTENT.beginButton;
+  const st = `<svg viewBox="-10 -14 20 28"><path d="M0 -14 L1.4 -1.4 L7 -5 L1.6 0 L6 0 L1.4 1.4 L0 13 L-1.4 1.4 L-6 0 L-1.6 0 L-7 -5 L-1.4 -1.4Z" fill="#c9a45e"/></svg>`;
+  $("#five").innerHTML = st.repeat(5);
+  let t = fast ? 600 : 1200;
+  document.querySelectorAll("#act2 .fade").forEach(el => {
+    at(t, () => { el.classList.add("in"); if (el.id === "five") [...el.children].forEach((s, i) => at(250 + i * 260, () => s.classList.add("in"))); });
+    t += fast ? 160 : el.tagName === "P" ? 1500 : el.id === "five" ? 1900 : 700;
+  });
+}
+$("#letterScroll").addEventListener("scroll", () => { if ($("#letterScroll").scrollTop > 40) $("#scrollHint").style.display = "none"; });
+$("#replay").onclick = () => backToTree();
+document.addEventListener("pointerdown", e => { if (e.target.closest("#musicBtn")) { document.body.classList.add("unlocked"); return; } Music.unlock(); document.body.classList.add("unlocked"); }, { once: true });
+
+/* ---------- bokeh behind the tree ---------- */
+(() => {
+  const c = $("#bokeh"), x = c.getContext("2d"); let W, H;
+  const size = () => { W = c.width = innerWidth * DPR; H = c.height = innerHeight * DPR; };
+  size(); addEventListener("resize", size);
+  const pal = ["255,214,150", "255,190,170", "190,210,255", "255,236,200"];
+  const P = Array.from({ length: 18 }, () => ({ x: Math.random(), y: Math.random() * .8, r: 10 + Math.random() * 38, a: .03 + Math.random() * .07, c: Math.floor(Math.random() * 4), vx: (Math.random() - .5) * .00012, ph: Math.random() * 6 }));
+  (function draw() {
+    if (!document.body.classList.contains("act2")) {
+      x.clearRect(0, 0, W, H);
+      for (const p of P) { p.x += p.vx; p.ph += .01; if (p.x < -.1) p.x = 1.1; if (p.x > 1.1) p.x = -.1;
+        const X = p.x * W, Y = p.y * H, r = p.r * DPR, a = p.a * (.8 + .2 * Math.sin(p.ph));
+        const gr = x.createRadialGradient(X, Y, 0, X, Y, r); gr.addColorStop(0, `rgba(${pal[p.c]},${a})`); gr.addColorStop(.7, `rgba(${pal[p.c]},${a * .7})`); gr.addColorStop(1, `rgba(${pal[p.c]},0)`);
+        x.fillStyle = gr; x.beginPath(); x.arc(X, Y, r, 0, 6.28); x.fill(); }
+    }
+    requestAnimationFrame(draw);
+  })();
+})();
+
+/* ---------- snow ---------- */
+(() => {
+  const c = $("#snow"), x = c.getContext("2d"); let W, H;
+  const size = () => { W = c.width = innerWidth * DPR; H = c.height = innerHeight * DPR; };
+  size(); addEventListener("resize", size);
+  const F = Array.from({ length: 110 }, () => { const z = Math.random(); return { x: Math.random(), y: Math.random(), z, r: .6 + z * z * 3.4, s: .00025 + z * .0011, d: Math.random() * 6.28, a: .35 + z * .5 }; });
+  (function draw() {
+    x.clearRect(0, 0, W, H);
+    if (document.body.classList.contains("shown")) for (const f of F) {
+      f.y += f.s; f.d += .008 + f.z * .006; if (f.y > 1.03) { f.y = -.03; f.x = Math.random(); }
+      const X = (f.x + Math.sin(f.d) * .015) * W, Y = f.y * H, r = f.r * DPR;
+      if (f.z > .8) { const g = x.createRadialGradient(X, Y, 0, X, Y, r * 1.8); g.addColorStop(0, `rgba(246,248,255,${f.a * .7})`); g.addColorStop(1, "rgba(246,248,255,0)"); x.fillStyle = g; x.beginPath(); x.arc(X, Y, r * 1.8, 0, 6.28); x.fill(); }
+      else { x.fillStyle = `rgba(246,248,255,${f.a})`; x.beginPath(); x.arc(X, Y, r, 0, 6.28); x.fill(); }
+    }
+    requestAnimationFrame(draw);
+  })();
+})();
+
+/* =================== MUSIC: violin Silent Night =================== */
+const Music = (() => {
+  let ac, el, on = false, started = false, nextStart = 0;
+  const btn = $("#musicBtn");
+  const f = m => 440 * Math.pow(2, (m - 69) / 12);
+  // Silent Night (Franz Gruber, 1818 — public domain). [midi note, beats]
+  const MEL = [[67,1.5],[69,.5],[67,1],[64,3],[67,1.5],[69,.5],[67,1],[64,3],[74,2],[74,1],[71,3],[72,2],[72,1],[67,3],
+    [69,2],[69,1],[72,1.5],[71,.5],[69,1],[67,1.5],[69,.5],[67,1],[64,3],[69,2],[69,1],[72,1.5],[71,.5],[69,1],[67,1.5],[69,.5],[67,1],[64,3],
+    [74,2],[74,1],[77,1.5],[74,.5],[71,1],[72,3],[76,3],[72,1.5],[67,.5],[64,1],[67,1.5],[65,.5],[62,1],[60,6]];
+  const BARS = "CCCCGGCCFFCCFFCCGGCCCGCC";
+  const BASS = { C: 36, G: 43, F: 41 }, ARP = { C: [60, 64, 67], G: [59, 62, 67], F: [60, 65, 69] };
+  const BEAT = .72, LOOP = 72 * BEAT + 4;
+  const cache = {};
+  function harpBuf(freq) {
+    if (cache[freq]) return cache[freq];
+    const sr = ac.sampleRate, len = Math.floor(sr * 3), N = Math.round(sr / freq);
+    const b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+    for (let i = 0; i < N; i++) d[i] = Math.random() * 2 - 1;
+    for (let i = N; i < len; i++) d[i] = .4985 * (d[i - N] + d[i - N + 1]);
+    return cache[freq] = b;
+  }
+  function harp(freq, t, vel, out) { const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = harpBuf(freq); g.gain.value = vel; s.connect(g).connect(out); s.start(t); s.stop(t + 3); }
+  function violin(m, t, dur, vel, out) {
+    const fr = f(m), end = t + dur;
+    const g = ac.createGain(), hp = ac.createBiquadFilter(), p1 = ac.createBiquadFilter(), p2 = ac.createBiquadFilter(), p3 = ac.createBiquadFilter(), lp = ac.createBiquadFilter();
+    hp.type = "highpass"; hp.frequency.value = 220;
+    p1.type = "peaking"; p1.frequency.value = 480; p1.Q.value = 1.2; p1.gain.value = 5;
+    p2.type = "peaking"; p2.frequency.value = 1600; p2.Q.value = 1.4; p2.gain.value = 3;
+    p3.type = "peaking"; p3.frequency.value = 3100; p3.Q.value = 2; p3.gain.value = 5;
+    lp.type = "lowpass"; lp.frequency.value = 5200;
+    hp.connect(p1).connect(p2).connect(p3).connect(lp).connect(g).connect(out);
+    const lfo = ac.createOscillator(), lg = ac.createGain();
+    lfo.frequency.value = 5.4; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(fr * .0075, t + Math.min(.45, dur * .6));
+    lfo.connect(lg);
+    [-6, 6].forEach(dt => { const o = ac.createOscillator(); o.type = "sawtooth"; o.frequency.value = fr; o.detune.value = dt; lg.connect(o.frequency); o.connect(hp); o.start(t); o.stop(end + .5); });
+    lfo.start(t); lfo.stop(end + .5);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel * .75, t + .12); g.gain.linearRampToValueAtTime(vel, t + Math.min(.5, dur * .5));
+    g.gain.setValueAtTime(vel, Math.max(t + .15, end - .12)); g.gain.linearRampToValueAtTime(0, end + .35);
+  }
+  function cello(m, t, dur, out) {
+    const o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter();
+    o.type = "sawtooth"; o.frequency.value = f(m); lp.type = "lowpass"; lp.frequency.value = 420;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05, t + .6); g.gain.setValueAtTime(.05, t + dur - .3); g.gain.linearRampToValueAtTime(0, t + dur + .4);
+    o.connect(lp).connect(g).connect(out); o.start(t); o.stop(t + dur + .5);
+  }
+  function schedule(t0, out) {
+    let t = t0 + 3 * BEAT;                       // one bar of harp before the violin enters
+    for (const [m, b] of MEL) { violin(m, t, b * BEAT * .97, .085, out); t += b * BEAT; }
+    const bars = "C" + BARS;
+    [...bars].forEach((c, i) => {
+      const bt = t0 + i * 3 * BEAT;
+      cello(BASS[c], bt, 3 * BEAT, out);
+      ARP[c].forEach((n, k) => harp(f(n), bt + k * BEAT, .18, out));
+    });
+  }
+  function reverb() {
+    const len = ac.sampleRate * 3.6, ir = ac.createBuffer(2, len, ac.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+    const cv = ac.createConvolver(); cv.buffer = ir; return cv;
+  }
+  function loop(out) { while (nextStart < ac.currentTime + 8) { schedule(nextStart, out); nextStart += LOOP + 3 * BEAT; } setTimeout(() => loop(out), 2500); }
+  function start() {
+    if (started || !CONTENT.music) return; started = true; on = true; btn.classList.add("show");
+    try {
+      if (CONTENT.music !== "builtin") { el = new Audio(CONTENT.music); el.loop = true; el.volume = .6; el.play().catch(() => {}); return; }
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      const master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+      const comp = ac.createDynamicsCompressor(); comp.connect(master);
+      const dry = ac.createGain(), wet = ac.createGain(), rv = reverb(); dry.gain.value = .7; wet.gain.value = .55;
+      const bus = ac.createGain(); bus.connect(dry).connect(comp); bus.connect(rv).connect(wet).connect(comp);
+      master.gain.linearRampToValueAtTime(.9, ac.currentTime + 3);
+      nextStart = ac.currentTime + .3; loop(bus);
+    } catch (e) { btn.classList.remove("show"); }
+  }
+  btn.onclick = () => { if (!unlocked) { unlock(); return; } on = !on; btn.classList.toggle("muted", !on); if (el) { on ? el.play().catch(() => {}) : el.pause(); return; } if (ac) on ? ac.resume() : ac.suspend(); };
+  let unlocked = false;
+  function unlock() { if (unlocked) return; unlocked = true; if (ac && ac.state !== "running") ac.resume(); if (el) el.play().catch(() => {}); }
+  return { start, unlock, get unlocked() { return unlocked; } };
+})();
+
+
+
+/* =====================================================================
+   ✏️  CONTENT — everything after the welcome letter
+   Anything that starts with ✎ is a placeholder for YOU to write.
+   Leave a field as "" to hide it.
+   ===================================================================== */
+const GAMES = [
+  { title: "The memory trail",    reward: "A wrapped gift" },
+  { title: "How well do you know me", reward: "A wrapped gift" },
+  { title: "Spot the difference", reward: "Opens the next star" },
+  { title: "Rebuild",             reward: "A wrapped gift" },
+  { title: "The final guess",     reward: "A sealed letter" }
+];
+const CITY_PHOTOS = ["xmas", "xmas", "xmas", "xmas", "xmas"];   // "xmas" = the ornaments background (layered, see CSS); or a photo path like "img/paris.jpg"
+const GIFTS = [
+  { name: "Unwrap gift number 1", which: "", note: "Hopefully, after this year, you will take care of yourself — and use this gift to glow." },
+  { name: "Unwrap gift number 2", which: "", note: "The moment I saw it, I thought of you." },
+  null,                                                               // game III opens the next star — no gift
+  { name: "Unwrap gift number 3", which: "", note: "There is a little card waiting with it. 🤍" }
+];
+
+// GAME I — riddles. "after" is the anecdote or message shown once she solves it.
+const GAME1 = {
+  intro: "Each riddle gives you one letter. Collect them all, then arrange them into the word that opens the lock.",
+  steps: [
+    { type: "text", riddle: "When did we become friends? (season, year)",
+      answers: ["summer 2023", "summer, 2023", "2023 summer", "summer of 2023", "the summer of 2023", "ete 2023", "l'ete 2023", "l ete 2023"],
+      hint: "After secondary school.", letter: "O", after: "Good job!!" },
+    { type: "pick", riddle: "What was the first outing we did?",
+      choices: [{ label: "A walk in the park", icon: "walk" }, { label: "A coffee place", icon: "coffee" }, { label: "Billiards", icon: "billiard" }, { label: "The park", icon: "park" }],
+      answer: 2, hint: "Montreal.", letter: "G", after: "You are getting closer!" },
+    { type: "text", riddle: "What was our worst outing? (But still one of the funniest — not in the moment, of course.)",
+      answers: ["ski", "skiing", "ski trip", "the ski trip", "going skiing", "le ski", "faire du ski"],
+      hint: "Winter.", letter: "W", after: "Almost there!" },
+    { type: "text", riddle: "What is the place we go to most often?",
+      answers: ["crepinos", "crepino", "crepinos centropolis", "crepinos centrepolis"],
+      hint: "Centropolis.", letter: "L", after: "You got it!!!" }
+  ],
+  word: "GLOW",
+  lockHint: ""
+};
+
+
+// GAME II — Our little universe. One letter of the word per question.
+const GAME2 = {
+  intro: "Every answer reveals a letter. Collect them all, then arrange them into the word that opens the lock.",
+  // answers starting with "~" are key words: they count if her answer contains a word starting with them
+  // hints: up to 3, separated by " / " — each tap on "Use a hint" reveals the next one
+  questions: [
+    { type: "text", q: "Who is one of my favourite authors?", answers: ["~agatha", "~christie"],
+      hint: "She writes mysteries. / They call her the Queen of Crime. / She created Hercule Poirot.", after: "" },
+    { type: "text", q: "How old was I when I came to Canada?", answers: ["~10", "~ten", "~dix"],
+      hint: "Before high school. / Double digits. / The very first double-digit age.", after: "" },
+    { type: "text", q: "What do I do when I'm stressed?", answers: ["~music", "~musique", "~walk", "~marche", "~promen"],
+      hint: "It involves your ears. / And your feet. / Headphones on, one step after another.", after: "" },
+    { type: "text", q: "Who got me into reading?", answers: ["~teacher", "~prof", "~enseignant", "~instit", "~maitresse"],
+      hint: "Someone at school. / Someone whose job is to teach.", after: "She wasn't even my own teacher!" },
+    { type: "text", q: "What is a sport I've always wanted to try, but I'm too scared to?", answers: ["~skat", "~patin"],
+      hint: "You need special shoes. / They have blades or wheels. / You glide.", after: "" },
+    { type: "text", q: "What is one of my favourite dishes? (I'm not talking about sushi.)", answers: ["~ramen"],
+      hint: "It's Japanese too. / It's served in a big bowl. / Noodles in broth.", after: "" }
+  ],
+  letters: "AENBUL",                                // the letter won for each question, in order (they spell NEBULA)
+  word: "NEBULA",                                  // as many letters as questions
+  // a wrong answer gives "?" instead of a letter. With at least one "?", the lock becomes a hangman.
+  hangmanMisses: 6,
+  sadMessage: "After careful consideration, the Official Christmas Committee has decided that gift number 2 must remain wrapped forever. This decision is final.",   // ✎ shown 5 seconds, screen frozen
+  jokeMessage: "Just kidding! 🤍 The committee is me, and I have been overruled by my own heart. Go and open it.",                // ✎ then this
+  lockHint: ""
+};
+
+// GAME III — spot the difference. 3 hearts: when they are all lost, a new picture appears.
+const GAME3 = {
+  intro: "Eight things changed between these two pictures. You have three hearts — lose them all and a new picture appears.",
+  pictures: [
+    { a: "img/spot1a.jpg", b: "img/spot1b.jpg", ratio: 0.8375, diffs: [[25.6, 14.7, 12.2], [36.4, 91.9, 10.4], [59.0, 71.4, 8.9], [50.9, 7.3, 7.5], [47.9, 43.7, 6.0], [75.7, 70.7, 6.0], [68.6, 85.9, 5.4], [90.4, 89.5, 5.5]] },
+    { a: "img/spot2a.jpg", b: "img/spot2b.jpg", ratio: 0.836,  diffs: [[9.6, 70.5, 14.8], [55.2, 59.5, 8.6], [33.2, 63.1, 9.1], [68.4, 92.9, 8.5], [53.7, 28.5, 7.5], [18.2, 21.5, 7.0], [94.7, 8.2, 7.0], [87.7, 88.8, 6.0]] }
+  ],
+  hearts: 3,
+  clue: "Long ago, in the Arab world, people tested their eyesight on two stars that sit side by side in the sky: Mizar and Alcor.",   // the clue she wins (no gift)
+  notes: []          // ✎ optional: a short note shown after each difference she finds
+};
+
+// GAME IV — the 16-piece photograph
+const GAME4 = {
+  intro: "Look closely: you will see this photograph for ten seconds. Then it breaks into sixteen pieces — put it back together. The code for the lock is written across it.",
+  photo: "img/paris.jpg",                           // Paris (kept on purpose)
+  code: "1802",                                     // the year the astronomer William Herschel named stars that orbit each other
+  codeMeaning: "1802 — the year the astronomer William Herschel gave a name to stars that turn around each other. Remember it.",
+  previewSeconds: 10
+};
+
+// GAME V — the final guess. She guesses one secret thing; clues go from vague to precise.
+// Each round offers 3 questions: she picks one and sees its answer. 10 rounds, 3 guesses.
+const GAME5 = {
+  intro: "Every star you lit leads here. I'm thinking of something — can you guess what it is? Ask for a clue whenever you like: you choose one of three questions and see its answer. The clues go from vague to precise. You have three guesses.",
+  starClues: ["", "", "", ""],                                          // hidden on purpose: the links are discovered through the questions
+  answers: ["binary star", "binary stars", "a binary star", "binary", "binary system", "binary stars system", "binairy star", "binery star", "binarystar", "bynary star", "double star", "double stars", "twin stars", "twin star",
+            "نجم ثنائي", "نجوم ثنائية", "نجمة ثنائية", "نجمان", "نجم مزدوج", "نجوم مزدوجة", "ثنائي",
+            "étoile binaire", "etoile binaire", "étoiles binaires", "etoiles binaires", "étoile double", "etoile double"],   // every accepted spelling
+  reveal: "Binary star",
+  guesses: 3,
+  rounds: [                                                              // from vague to precise; some questions reveal that every game was a clue
+    [{ q: "Is it alive?", a: "Not the way you are." }, { q: "Is it bigger than a house?", a: "Much, much bigger." }, { q: "Have I hidden it somewhere before?", a: "Yes… it has been hiding in your games all along." }],
+    [{ q: "Is it on Earth?", a: "No." }, { q: "Is it far away?", a: "Very, very far." }, { q: "Did people make it?", a: "No — the universe did." }],
+    [{ q: "When can you see it?", a: "At night." }, { q: "Is it connected to the word that opened the first lock?", a: "Yes. Remember GLOW? It glows." }, { q: "Could it be on the poster I gave you?", a: "Look closely — maybe." }],
+    [{ q: "Is it hot?", a: "Thousands of degrees." }, { q: "What colour is it?", a: "White, blue, yellow or red." }, { q: "Is it connected to the word that opened the second lock?", a: "Yes. Remember NEBULA? That is where it was born." }],
+    [{ q: "Is it just one thing?", a: "Not exactly." }, { q: "How many are there?", a: "Two." }, { q: "What did the two pictures of Game III have to do with it?", a: "Two, side by side, almost the same. And the clue you won there named two of them: Mizar and Alcor." }],
+    [{ q: "Do they move?", a: "Always." }, { q: "How do they move?", a: "They turn around each other." }, { q: "Do they ever leave each other?", a: "Never — something invisible holds them together." }],
+    [{ q: "Where were they born?", a: "In the same nebula." }, { q: "What does the number that opened the puzzle lock mean?", a: "1802 — the year they were given their name." }, { q: "Are they rare?", a: "No — many stars in the sky have a partner like this." }],
+    [{ q: "What do they make you think of?", a: "Two best friends." }, { q: "A famous example?", a: "Sirius, the brightest star of the night sky, has a small companion." }, { q: "Do they look alike?", a: "Not always — each one shines in its own way." }],
+    [{ q: "How many words?", a: "Two." }, { q: "How many letters?", a: "Six, then four." }, { q: "A clue for the first word?", a: "It is also the language of 0 and 1." }],
+    [{ q: "First letter?", a: "B." }, { q: "Last letter?", a: "R." }, { q: "What is the second word?", a: "Star." }]
+  ],
+  reminderAfter: 4,                                 // after this many clues, she can ask to see what each game gave her
+  reminder: ["Game I — the word GLOW", "Game II — the word NEBULA", "Game III — two stars: Mizar and Alcor", "Game IV — the number 1802"],
+  found: [
+    "Two stars, each shining in its own way, yet connected by something invisible.",
+    "When I learned about binary stars, I thought of us.",
+    "No matter where life takes us, how busy we become, or how much time passes between our adventures, I hope we always find our way back to each other.",
+    "Now, there's one last thing waiting for you.",
+    "Open your letter. 🤍"
+  ],
+  missed: null                                      // null = same as found
+};
+
+// THE PENALTY — when she fails, the screen freezes 5 seconds on the sad message, then the joke appears.
+const PENALTY = [
+  null,                                                                    // game I: no penalty (old format)
+  null,                                                                    // game II uses GAME2.sadMessage / GAME2.jokeMessage
+  { sad: "Breaking news: the Official Christmas Committee has confiscated all of your hearts. This star will stay dark until further notice.",
+    joke: "Just kidding! 🤍 The committee has been bribed with hot chocolate. Here is a new picture, and three new hints.", button: "Try a new picture" },
+  { sad: "Security alert: too many wrong codes. Gift number 3 has been moved to a high-security vault at the North Pole. Forever.",
+    joke: "Just kidding! 🤍 Santa owes me a favour. Go and open it.", button: "Open gift number 3" },
+  { sad: "The Official Christmas Committee regrets to inform you that your letter has been sealed forever and sent to the moon.",
+    joke: "Just kidding! 🤍 It came back on the next sleigh. Here is the answer.", button: "See the answer" }
+];
+const LOCK_TRIES = 3;                                                     // wrong codes allowed on the number lock (game IV)
+
+const ENDING = {
+  photos: ["img/us1.jpg", "img/us2.jpg", "img/us3.jpg", "img/us4.jpg", "img/us5.jpg", "img/us6.jpg"],    // ✎ every photo of the two of you, e.g. "img/us1.jpg"
+  line1: "Merry Christmas,",
+  line2: "my dear friend",
+  small: "Christmas 2026"
+};
+
+/* =====================================================================
+   ⚙️  ENGINE
+   ===================================================================== */
+const ROMANS = ["I", "II", "III", "IV", "V"];
+const shown = t => t && t.trim() !== "";
+const toast = t => { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2400); };
+
+/* ---------- saved progress (survives a refresh) ---------- */
+const KEY = "jouly-gift-v5";
+const BUILD = "final-2026";          // fixed: her progress is never erased by an update
+let S = { won: 0, cur: null, g: {}, picks: [], ended: false };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s.won === "number" && s.build === BUILD) S = Object.assign(S, s); } catch (e) {}
+S.build = BUILD;
+if (location.hash === "#reset") { S = { won: 0, cur: null, g: {}, picks: [], ended: false, build: BUILD }; try { localStorage.removeItem(KEY); } catch (e) {} }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+let won = S.won;
+
+/* ---------- moving between scenes ---------- */
+let onScene = null;
+function goScene(id, after) {
+  const next = $("#" + id);
+  const show = () => { document.body.classList.add("away"); next.classList.add("on"); next.scrollTop = 0; after && after(); requestAnimationFrame(() => requestAnimationFrame(() => next.classList.add("vis"))); onScene = next; };
+  if (onScene === next) { next.scrollTop = 0; after && after(); return; }
+  if (onScene) { const old = onScene; old.classList.remove("vis"); setTimeout(() => { old.classList.remove("on"); show(); }, 700); }
+  else { $("#act2").style.transition = "opacity .8s"; $("#act2").style.opacity = 0; setTimeout(show, 800); }
+}
+
+/* ---------- the starry map ---------- */
+const SP = [[112, 692], [290, 566], [112, 440], [288, 312], [200, 178]];
+function starPath(cx, cy, s) {
+  const L = [50, 22, 40, 22, 46, 22, 40, 22].map(v => v * s), p = [];
+  for (let i = 0; i < 8; i++) { const a = -Math.PI / 2 + i * Math.PI / 4; p.push([cx + Math.cos(a) * L[i], cy + Math.sin(a) * L[i]]); const b = a + Math.PI / 8; p.push([cx + Math.cos(b) * 6.5 * s, cy + Math.sin(b) * 6.5 * s]); }
+  return "M" + p.map(q => q.map(f1).join(" ")).join(" L") + "Z";
+}
+function segD(a, b) { const [x1, y1] = SP[a], [x2, y2] = SP[b], my = (y1 + y2) / 2; return `M${x1} ${y1} C${x1} ${my} ${x2} ${my} ${x2} ${y2}`; }
+function drawMap(fresh) {
+  seed = 777;
+  let s = `<defs>
+    <linearGradient id="mGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a2"/><stop offset=".45" stop-color="#c89a45"/><stop offset=".7" stop-color="#e7c574"/><stop offset="1" stop-color="#8a6526"/></linearGradient>
+    <radialGradient id="mHalo"><stop offset="0" stop-color="#fff3cf" stop-opacity=".9"/><stop offset=".35" stop-color="#f3d48a" stop-opacity=".35"/><stop offset="1" stop-color="#f3d48a" stop-opacity="0"/></radialGradient>
+    <filter id="mGlowF" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="mw"><feGaussianBlur stdDeviation="26"/></filter></defs>`;
+  s += `<ellipse cx="200" cy="420" rx="70" ry="420" transform="rotate(28 200 420)" fill="#5f7aa5" opacity=".14" filter="url(#mw)"/>`;
+  for (let i = 0; i < 140; i++) s += `<circle cx="${f1(R(0, 400))}" cy="${f1(R(0, 800))}" r="${f1(R(.3, 1.2))}" fill="#fff" opacity="${R(.2, .85).toFixed(2)}"/>`;
+  for (let k = 0; k < 4; k++) { const lit = won > k; s += `<path class="seg dim" d="${segD(k, k + 1)}"/>${lit ? `<path class="seg lit" id="seg${k}" d="${segD(k, k + 1)}"/>` : ""}`; }
+  SP.forEach(([x, y], i) => {
+    const st = i < won ? "done" : i === won ? "current" : "locked", sc = i === 4 ? .78 : .58, right = x < 200 || i === 4;
+    s += `<g class="mstar ${st}" data-i="${i}"><circle class="glow" cx="${x}" cy="${y}" r="${i === 4 ? 70 : 52}" fill="url(#mHalo)"/>
+      <circle cx="${x}" cy="${y}" r="34" fill="transparent"/><path class="shape" d="${starPath(x, y, sc)}" stroke-width=".8"/></g>`;
+    const tx = i === 4 ? 200 : right ? x + 40 : x - 40, anchor = i === 4 ? "middle" : right ? "start" : "end", ty = i === 4 ? y + 54 : y - 6;
+    s += `<g class="mlabel" text-anchor="${anchor}"><text class="num" x="${tx}" y="${ty - 16}">GAME ${ROMANS[i]}</text><text class="t" x="${tx}" y="${ty + 6}">${i > won ? "Locked" : GAMES[i].title}</text><text class="r" x="${tx}" y="${ty + 22}">${(i < won ? "✓ COMPLETE" : i > won ? "· · ·" : GAMES[i].reward.toUpperCase())}</text></g>`;
+  });
+  $("#mapSvg").innerHTML = s;
+  if (fresh && won > 0) {
+    const seg = $("#seg" + (won - 1));
+    if (seg) { const L = seg.getTotalLength(); seg.style.strokeDasharray = L; seg.style.strokeDashoffset = L; seg.getBoundingClientRect(); seg.style.transition = "stroke-dashoffset 2.2s ease 1s"; seg.style.strokeDashoffset = 0; }
+    const d = document.querySelector(`.mstar[data-i="${won - 1}"]`); if (d) d.classList.add("burst");
+  }
+  $("#mapTip").textContent = won >= 5 ? "Every star is lit" : "Touch the shining star";
+  $("#keepBtn").style.display = S.ended ? "" : "none";
+}
+$("#mapSvg").addEventListener("click", e => {
+  const g = e.target.closest(".mstar"); if (!g) return;
+  const i = +g.dataset.i;
+  if (i > won) return toast("Light the stars in order");
+  if (won >= 4 && i < 4) return toast("This star is sealed — it now helps you with the last one");
+  openGame(i);
+});
+$("#beginBtn").onclick = () => goScene("act3", () => drawMap(false));
+$("#toMap").onclick = () => { S.cur = null; save(); goScene("act3", () => drawMap(false)); };
+$("#keepBtn").onclick = () => openKeepsakes();
+
+/* ---------- backgrounds ---------- */
+function drawCity(n) {
+  const sc = $("#act4"), ph = n == null ? null : CITY_PHOTOS[n];
+  sc.classList.toggle("photo", !!ph);
+  sc.classList.toggle("plain", !ph);
+  $("#cityPhoto").classList.toggle("xmas", ph === "xmas");
+  if (ph) $("#cityPhoto").style.backgroundImage = ph === "xmas" ? "" : `url("${ph}")`;
+}
+
+/* ---------- shared pieces ---------- */
+const card = () => $("#gameCard");
+const norm = s => s.replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[\u064B-\u065F\u0670]/g, "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9؀-ۿ ]/g, "").replace(/\s+/g, " ").trim();
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const tones = ["linear-gradient(160deg,#4b6185,#25344f)", "linear-gradient(160deg,#8c6f4a,#4e3a25)", "linear-gradient(160deg,#7d3a44,#40171f)", "linear-gradient(160deg,#3f6b5a,#1d3a30)", "linear-gradient(160deg,#a08a5e,#5c4a2b)", "linear-gradient(160deg,#6a6488,#36324f)"];
+const cam = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/></svg>`;
+const img = (src, i, label) => src ? `<img src="${src}" alt="">` : `<div class="ph" style="background:${tones[i % tones.length]}">${cam}${label || ""}</div>`;
+const scrollUp = () => { try { $("#act4").scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { $("#act4").scrollTop = 0; } };
+// HINTS — the same in every game: the first hint arrives after 1 minute, then one every 30 seconds, 3 per game.
+const HINT_FIRST = 60, HINT_GAP = 30, HINT_MAX = 3;
+let curGame = null, hintAction = null;
+function hintState() { const g = S.g[curGame]; if (!g.hint) { g.hint = { left: HINT_MAX, next: Date.now() + HINT_FIRST * 1000 }; save(); } return g.hint; }
+const hintButton = () => `<div class="hintrow"><button class="quiet hintBtn" type="button"></button><div class="hinttxt"></div></div>`;
+function tickHints() {
+  const b = card() && card().querySelector(".hintBtn"); if (!b || curGame == null || !S.g[curGame]) return;
+  if (curGame === 3 && S.g[3] && !S.g[3].previewed) { b.textContent = "Hints start after the timer"; b.disabled = true; return; }
+  const h = hintState(), wait = Math.ceil((h.next - Date.now()) / 1000);
+  if (h.max === 0) { b.textContent = "No hint for this one"; b.disabled = true; }
+  else if (h.left <= 0) { b.textContent = "No hints left"; b.disabled = true; }
+  else if (wait > 0) { b.textContent = `Hint in ${Math.floor(wait / 60)}:${String(wait % 60).padStart(2, "0")}`; b.disabled = true; }
+  else { b.textContent = `Use a hint · ${h.left} left`; b.disabled = false; }
+}
+setInterval(tickHints, 1000);
+document.addEventListener("click", e => {
+  const b = e.target.closest(".hintBtn"); if (!b || b.disabled || !hintAction) return;
+  const h = hintState(); if (h.left <= 0 || Date.now() < h.next) return;
+  if (hintAction() === false) return;                // nothing to reveal: the hint is not used
+  h.left--; h.next = Date.now() + HINT_GAP * 1000; save(); tickHints();
+});
+function setHint(fn, key) {
+  hintAction = fn;
+  const g = curGame != null && S.g[curGame];
+  if (g && key != null && g.hintKey !== key) {                 // as many hints as really exist (max 3)
+    const max = Math.min(HINT_MAX, fn && fn.count != null ? fn.count : HINT_MAX);
+    g.hintKey = key; g.hint = { left: max, max, next: Date.now() + HINT_FIRST * 1000 }; save(); }
+  setTimeout(tickHints, 0);
+}
+const textHint = t => { const f = () => { const el = card().querySelector(".hinttxt"); if (!shown(t) || !el) return false;
+  const h = hintState(), parts = t.split(" / "), n = (h.max != null ? h.max : HINT_MAX) - h.left; if (n >= parts.length) return false;
+  el.innerHTML = parts.slice(0, n + 1).join("<br>"); el.classList.add("open"); }; f.count = shown(t) ? t.split(" / ").length : 0; return f; };
+// "skip" needs two taps so it is never pressed by accident
+const skipButton = () => "";                       // no skip buttons in the games
+const helpers = (hint, onSkip, skipLabel) => hintButton() + (onSkip ? skipButton(skipLabel) : "");
+function wireSkip(onSkip) {
+  const b = card().querySelector("[data-skip]"); if (!b) return;
+  const label = b.textContent;
+  b.onclick = () => { if (b.dataset.armed) return onSkip(); b.dataset.armed = 1; b.textContent = "Tap again to skip"; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = label; } }, 3000); };
+}
+// a wrong answer: a small shake and a short "Almost. Try again."
+function almost(done, text) {
+  const m = $("#almost"); if (m.classList.contains("on")) return;          // ignore a second tap while it shakes
+  const c = card(); c.classList.remove("quake"); void c.offsetWidth; c.classList.add("quake");
+  m.textContent = text || "Almost. Try again."; m.classList.add("on");
+  setTimeout(() => { m.classList.remove("on"); c.classList.remove("quake"); done && done(); }, 1100);
+}
+const letterBoxes = (letters, nw) => `<div class="letters">${letters.map((l, i) => l ? `<span class="${i === nw ? "new" : ""}">${l}</span>` : `<span class="empty">·</span>`).join("")}</div>`;
+const afterNote = t => shown(t) ? `<div class="after">${t}</div>` : "";
+
+// simple line drawings for choices that have no photo
+const ICONS = {
+  billiard: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="6.5"/><text x="24" y="27.5" text-anchor="middle" font-size="9" fill="currentColor" stroke="none" font-family="serif">8</text></svg>`,
+  coffee: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M11 20h22v9a10 10 0 0 1-10 10h-2a10 10 0 0 1-10-10z"/><path d="M33 23h3a4 4 0 0 1 0 8h-3"/><path d="M17 9c-2 3 2 4 0 7M23 9c-2 3 2 4 0 7M29 9c-2 3 2 4 0 7"/></svg>`,
+  walk: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="9" r="3"/><path d="M24 15l-4 12 6 5 2 10M21 22l-6 4M25 17l6 6 5-1M20 27l-5 15"/></svg>`,
+  park: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M16 30a8 8 0 1 1 6-13 7 7 0 1 1 6 13z"/><path d="M22 30v12M8 42h32M29 36h11M31 36v6M38 36v6"/></svg>`
+};
+
+/* ---------- locks ---------- */
+const padlock = `<div class="padlock" id="padlock"><div class="shackle"></div><div class="lockbody"></div></div>`;
+function openPadlock(onOpen) { $("#padlock").classList.add("open"); setTimeout(onOpen, 1300); }
+// letter lock: she taps her collected letters to place them in order
+function letterLock(game, word, letters, hint, onOpen) {
+  curGame = game;
+  scrollUp();
+  const W = word.toUpperCase(), n = W.length, st = S.g[game];
+  if (!st.lock || st.lock.word !== W || st.lock.letters.length !== letters.length) st.lock = { word: W, letters, slots: Array(n).fill(null) };
+  letters = st.lock.letters;                                // same order after a refresh
+  let slots = st.lock.slots;                                // index into letters (saved)
+  const keep = () => { st.lock.slots = slots; save(); };
+  const draw = () => {
+    card().innerHTML = `<div class="gh"><div class="caps">Game ${ROMANS[game]}</div><h2>The lock</h2><p>Touch your letters in the right order.</p></div>
+      ${padlock}
+      <div class="slots">${slots.map((t, i) => `<button class="slot ${t == null ? "" : "full"}" data-s="${i}">${t == null ? "" : letters[t]}</button>`).join("")}</div>
+      <div class="tiles">${letters.map((l, i) => `<button class="tile2 ${slots.includes(i) ? "used" : ""}" data-t="${i}">${l}</button>`).join("")}</div>
+      <div style="text-align:center"><button class="quiet" id="clearSlots">Clear</button></div>
+      ${helpers(hint, true, "Skip the lock")}`;
+    setHint(() => {                                          // a hint places the next right letter
+      const k = slots.findIndex((t, i) => t == null || letters[t] !== W[i]); if (k < 0) return false;
+      slots = slots.map((t, i) => i < k ? t : null);
+      const free = letters.findIndex((l, i) => l === W[k] && !slots.includes(i)); if (free < 0) return false;
+      slots[k] = free; keep(); draw();
+      if (!slots.includes(null) && slots.map(t => letters[t]).join("") === W) openPadlock(onOpen);
+    }, "lock");
+    card().querySelector(".tiles").onclick = e => {
+      const b = e.target.closest(".tile2"); if (!b || b.classList.contains("used")) return;
+      const k = slots.indexOf(null); if (k < 0) return;
+      slots[k] = +b.dataset.t; keep(); draw();
+      if (!slots.includes(null)) {
+        if (slots.map(t => letters[t]).join("") === W) openPadlock(onOpen);
+        else almost(() => { slots = Array(n).fill(null); keep(); draw(); });
+      }
+    };
+    card().querySelector(".slots").onclick = e => { const b = e.target.closest(".slot"); if (!b) return; slots[+b.dataset.s] = null; keep(); draw(); };
+    $("#clearSlots").onclick = () => { slots = Array(n).fill(null); keep(); draw(); };
+    wireSkip(() => openPadlock(onOpen));
+  };
+  draw();
+}
+// number lock for the photo puzzle: a simple keypad
+const codeThenGift = () => noteCard(GAME4.codeMeaning, () => giftReveal(3));
+function numberLock(code, onOpen) {
+  curGame = 3;
+  scrollUp();
+  let v = "";
+  const draw = () => {
+    card().innerHTML = `<div class="gh"><div class="caps">Game IV</div><h2>The lock</h2><p>Enter the code written across the photo.</p></div>
+      ${padlock}<div class="slots">${[...code].map((_, i) => `<span class="slot ${v[i] ? "full" : ""}">${v[i] || ""}</span>`).join("")}</div>
+      <div class="keypad">${["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫"].map(k => k ? `<button data-k="${k}">${k}</button>` : "<span></span>").join("")}</div>
+      <div class="caps" style="text-align:center;color:var(--ink-soft);margin-top:8px">${LOCK_TRIES - (S.g[3].lockTries || 0)} tr${LOCK_TRIES - (S.g[3].lockTries || 0) === 1 ? "y" : "ies"} left</div>
+      ${hintButton()}${skipButton("Skip the lock")}`;
+    setHint(() => showPhotoAgain(), "lock");
+    card().querySelector(".keypad").onclick = e => {
+      const b = e.target.closest("button[data-k]"); if (!b) return;
+      const k = b.dataset.k;
+      if (k === "⌫") v = v.slice(0, -1); else if (v.length < code.length) v += k;
+      draw();
+      if (v.length === code.length) {
+        if (v === code) return openPadlock(onOpen);
+        const st = S.g[3]; st.lockTries = (st.lockTries || 0) + 1; save();
+        if (st.lockTries >= LOCK_TRIES) return almost(() => penalty(3, onOpen));
+        almost(() => { v = ""; draw(); });
+      }
+    };
+    wireSkip(() => openPadlock(onOpen));
+  };
+  draw();
+}
+function giftReveal(n) {
+  const gift = GIFTS[n];
+  scrollUp();
+  card().innerHTML = `<div style="text-align:center"><div class="caps" style="color:var(--gold-dark)">You have won</div><div class="gtitle">${gift.name}</div>
+    <div class="giftbox"><div class="glow"></div><div class="b"><div class="rv"></div><div class="rh"></div></div><div class="lid"><div class="rv"></div></div><div class="bow"></div></div>
+    <div class="rule2"><i></i></div>${shown(gift.which) ? `<div class="which">${gift.which}</div>` : ""}${shown(gift.note) ? `<p class="${shown(gift.which) ? "gnote" : "which"}">${gift.note}</p>` : ""}
+    <button class="btn" id="giftDone">Return to the stars</button></div>`;
+  $("#giftDone").onclick = () => finishGame(n);
+}
+function introCard(n, text, go) {
+  scrollUp(); hintAction = null;
+  card().innerHTML = `<div class="gh"><div class="caps">Game ${ROMANS[n]}</div><h2>${GAMES[n].title}</h2><div class="rule2"><i></i></div><p>${text}</p></div>
+    <div style="text-align:center;margin-top:18px"><button class="btn" id="goG">Begin</button></div>`;
+  $("#goG").onclick = go;
+}
+
+/* ---------- opening and finishing a game ---------- */
+const STARTS = [game1, game2, game3, game4, game5];
+// saved progress from an older version is checked, and reset if it no longer fits
+const VALID = [
+  g => Number.isInteger(g.step) && Array.isArray(g.letters),
+  g => Number.isInteger(g.q) && Array.isArray(g.res) && Array.isArray(g.perm) && g.perm.length === GAME2.word.length,
+  g => Number.isInteger(g.pic) && Array.isArray(g.found) && Number.isInteger(g.hearts),
+  g => Array.isArray(g.pos) && g.pos.length === 16,
+  g => Number.isInteger(g.round) && Array.isArray(g.clues) && Number.isInteger(g.left)
+];
+function openGame(i) {
+  if (S.g[i] && !(S.g[i].started && VALID[i](S.g[i]))) delete S.g[i];
+  S.cur = i; curGame = i; hintAction = null; save();
+  goScene("act4", () => {
+    drawCity(i);
+    try { STARTS[i](); }
+    catch (e) {                                          // never leave her on a blank screen
+      delete S.g[i]; save();
+      try { STARTS[i](); } catch (e2) { S.cur = null; save(); goScene("act3", () => drawMap(false)); }
+    }
+  });
+}
+function finishGame(i) { won = Math.max(won, i + 1); S.won = won; S.cur = null; delete S.g[i]; save(); goScene("act3", () => drawMap(true)); }
+
+/* =================== GAME I: the memory trail =================== */
+function game1() {
+  const st = S.g[0];
+  if (st && st.started) return step1();
+  S.g[0] = { started: true, step: 0, letters: [] }; save();
+  introCard(0, GAME1.intro, step1);
+}
+function step1() {
+  curGame = 0; const st = S.g[0], k = st.step, L = GAME1.steps, s = L[k];
+  scrollUp();
+  const all = L.map((x, i) => st.letters[i] || null);
+  if (k >= L.length) return letterLock(0, GAME1.word, shuffle(L.map(x => x.letter)), GAME1.lockHint, () => giftReveal(0));
+  const head = `<div class="gh"><div class="caps">Game I · Riddle ${k + 1} of ${L.length}</div><div class="dots">${L.map((_, i) => `<i class="${i < k ? "on" : ""}"></i>`).join("")}</div></div><div class="riddle">${s.riddle}</div>`;
+  const win = skipped => {
+    st.letters[k] = s.letter; st.step = k + 1; save();
+    card().innerHTML = `<div class="earned"><div class="caps" style="color:var(--gold-dark)">${skipped ? "Here is your letter anyway" : "You found a letter"}</div><div class="big">${s.letter}</div>
+      ${letterBoxes(L.map((x, i) => st.letters[i] || null), k)}${skipped ? "" : afterNote(s.after)}
+      <div style="margin-top:24px"><button class="btn" id="nx">${k + 1 < L.length ? "Next riddle" : "Go to the lock"}</button></div></div>`;
+    $("#nx").onclick = step1;
+  };
+  if (s.type === "text") {
+    const draw = () => {
+      card().innerHTML = head + `<form class="answer" id="af"><input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Your answer"><button class="btn" type="submit">Answer</button></form>${helpers(s.hint, true)}${letterBoxes(all)}`;
+      $("#af").onsubmit = e => { e.preventDefault(); $("#ans").blur(); const v = norm($("#ans").value); if (!v) return; if (s.answers.some(a => norm(a) === v)) win(); else almost(draw); };
+      wireSkip(() => win(true)); setHint(textHint(s.hint), "r" + k);
+    }; draw();
+  } else if (s.type === "pick") {
+    const draw = () => {
+      card().innerHTML = head + (s.choices
+        ? `<div class="pick choicepick">${s.choices.map((c, i) => `<button data-i="${i}"><span class="ico">${ICONS[c.icon] || ""}</span><span class="lbl">${c.label}</span></button>`).join("")}</div>`
+        : `<div class="pick">${s.photos.map((p, i) => `<button data-i="${i}"><div class="thumb">${img(p, i, s.labels[i])}</div></button>`).join("")}</div>`) + `${helpers(s.hint, true)}${letterBoxes(all)}`;
+      card().querySelector(".pick").onclick = e => { const b = e.target.closest("button"); if (!b) return;
+        if (+b.dataset.i === s.answer) { b.classList.add("ok"); setTimeout(win, 450); } else almost(draw); };
+      wireSkip(() => win(true)); setHint(textHint(s.hint), "r" + k);
+    }; draw();
+  } else {
+    const draw = () => {
+      const order = shuffle(s.photos.map((_, i) => i)); let picked = [];
+      card().innerHTML = head + `<div class="order">${order.map(i => `<button data-i="${i}"><span class="badge"></span><div class="thumb">${img(s.photos[i], i + 2, s.labels[i])}</div></button>`).join("")}</div>
+        <div style="text-align:center;margin-top:10px"><button class="quiet" id="clr">Start the order again</button></div>${helpers(s.hint, true)}${letterBoxes(all)}`;
+      card().querySelector(".order").onclick = e => { const b = e.target.closest("button"); if (!b || b.classList.contains("sel")) return;
+        picked.push(+b.dataset.i); b.classList.add("sel"); b.querySelector(".badge").textContent = picked.length;
+        if (picked.length === s.photos.length) setTimeout(() => picked.every((v, i) => v === i) ? win() : almost(draw), 400); };
+      $("#clr").onclick = draw;
+      wireSkip(() => win(true)); setHint(textHint(s.hint), "r" + k);
+    }; draw();
+  }
+}
+
+/* =================== GAME II: our journey =================== */
+// right answer → a letter; wrong answer → "?" and she moves on. Any "?" turns the lock into a hangman.
+function game2() {
+  const st = S.g[1];
+  if (st && st.started) return q2();
+  S.g[1] = { started: true, q: 0, res: [], perm: shuffle([...GAME2.word].map((_, i) => i)) }; save();
+  introCard(1, GAME2.intro, q2);
+}
+function q2() {
+  curGame = 1; const st = S.g[1], Q = GAME2.questions, k = st.q, W = [...(GAME2.letters || GAME2.word).toUpperCase()];
+  const shown2 = i => i < st.q ? (st.res[i] ? W[i] : "?") : null;
+  const strip = nw => letterBoxes(st.perm.map(shown2), nw);
+  scrollUp();
+  if (k >= Q.length) {
+    if (st.res.some(r => !r)) return wordleLock(1, GAME2.word, st.perm.map(i => i < st.q ? (st.res[i] ? W[i] : "?") : null), () => giftReveal(1));
+    return letterLock(1, GAME2.word, st.perm.map(i => W[i]), GAME2.lockHint, () => giftReveal(1));
+  }
+  const q = Q[k];
+  const done = ok => {
+    if (st.q !== k) return;
+    st.res[k] = ok; st.q = k + 1; save();
+    card().innerHTML = `<div class="earned"><div class="caps" style="color:var(--gold-dark)">${ok ? "A letter appears" : "Not this time…"}</div><div class="big">${ok ? W[k] : "?"}</div>
+      ${strip(st.perm.indexOf(k))}${ok ? afterNote(q.after) : `<p class="after" style="text-align:center">No letter for this one — only a question mark.</p>`}
+      <div style="margin-top:24px"><button class="btn" id="nx">${k + 1 < Q.length ? "Next question" : "Go to the lock"}</button></div></div>`;
+    $("#nx").onclick = q2;
+  };
+  const head = `<div class="gh"><div class="caps">Game II · Question ${k + 1} of ${Q.length}</div><div class="dots">${Q.map((_, i) => `<i class="${i < k ? "on" : ""}"></i>`).join("")}</div></div><div class="riddle q">${q.q}</div>`;
+  if (q.type === "text") {
+    card().innerHTML = head + `<form class="answer" id="af"><input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Your answer"><button class="btn" type="submit">Answer</button></form>${helpers(q.hint, true)}${strip()}`;
+    $("#af").onsubmit = e => { e.preventDefault(); $("#ans").blur(); const v = norm($("#ans").value); if (!v) return; const ok = q.answers.some(a => a.startsWith("~") ? new RegExp("(^| )" + norm(a.slice(1))).test(v) : norm(a) === v); if (st.q !== k) return; if (!ok) almost(() => done(false), "Not quite… only a question mark for this one."); else done(true); };
+  } else {
+    card().innerHTML = head + `<div class="opts">${q.options.map((o, i) => `<button class="opt" data-i="${i}"><span class="k">${"ABCDEF"[i]}</span><span>${o}</span></button>`).join("")}</div>${helpers(q.hint, true)}${strip()}`;
+    card().querySelector(".opts").onclick = e => { const b = e.target.closest(".opt"); if (!b) return; card().querySelectorAll(".opt").forEach(x => x.disabled = true);
+      if (+b.dataset.i === q.answer) { b.classList.add("right"); setTimeout(() => done(true), 500); } else { b.classList.add("wrong"); almost(() => done(false), "Not quite… only a question mark for this one."); } };
+  }
+  wireSkip(() => done(false)); setHint(textHint(q.hint), "q" + k);
+}
+// THE WORD LOCK (when she has at least one "?"): Wordle in hard mode.
+// Only real words count; letters she has found must be reused. Every wrong word adds a piece to the drawing.
+const GALLOWS = n => `<svg class="gallows" viewBox="0 0 120 130" fill="none" stroke="var(--gold-dark)" stroke-width="2" stroke-linecap="round">
+  <path d="M10 124h60M30 124V8h52v16" opacity=".55"/>
+  ${n > 0 ? `<circle cx="82" cy="34" r="10"/>` : ""}${n > 1 ? `<path d="M82 44v34"/>` : ""}${n > 2 ? `<path d="M82 54l-14 12"/>` : ""}
+  ${n > 3 ? `<path d="M82 54l14 12"/>` : ""}${n > 4 ? `<path d="M82 78l-12 18"/>` : ""}${n > 5 ? `<path d="M82 78l12 18"/>` : ""}</svg>`;
+const WORDLE_TRIES = 6;
+function scoreGuess(g, W) {
+  const res = Array(W.length).fill("no"), left = {};
+  W.forEach((c, i) => { if (g[i] === c) res[i] = "ok"; else left[c] = (left[c] || 0) + 1; });
+  [...g].forEach((c, i) => { if (res[i] !== "ok" && left[c] > 0) { res[i] = "near"; left[c]--; } });
+  return res;
+}
+const isWord = (g, W) => g === W.join("") || (window.WORDS && WORDS[g.length] ? WORDS[g.length].has(g.toLowerCase()) : true);
+function hardModeProblem(g, guesses, W, have) {        // hard mode: found letters must be used again
+  const own = {}; (have || []).forEach(c => { if (c && c !== "?") own[c] = (own[c] || 0) + 1; });
+  for (const c in own) if ([...g].filter(x => x === c).length < own[c]) return `Your word must contain ${c}`;
+  for (const p of guesses) { const sc = scoreGuess(p, W);
+    for (let i = 0; i < W.length; i++) if (sc[i] === "ok" && g[i] !== p[i]) return `Letter ${i + 1} must be ${p[i]}`;
+    const need = {}; sc.forEach((r, i) => { if (r === "near") need[p[i]] = (need[p[i]] || 0) + 1; });
+    for (const c in need) if ([...g].filter(x => x === c).length < need[c]) return `Your word must contain ${c}`; }
+  return "";
+}
+function knowWordle(next) {
+  scrollUp(); hintAction = null;
+  card().innerHTML = `<div class="gh"><div class="caps">One last step</div><h2>Do you know Wordle?</h2><div class="rule2"><i></i></div>
+    <p>Some of your letters are question marks, so the lock has become a word game.</p></div>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:16px"><button class="btn" id="kwYes">Yes</button><button class="btn" id="kwNo" style="background:transparent;color:var(--velvet)">No</button></div>`;
+  $("#kwYes").onclick = next;
+  $("#kwNo").onclick = () => {
+    card().innerHTML = `<div class="gh"><div class="caps">How it works</div><h2>Find the hidden word</h2></div>
+      <ol class="howto">
+        <li>Type a whole word with the keyboard, then press <b>Send</b>. You can erase before sending.</li>
+        <li>Each letter then changes colour:
+          <div class="wrow demo"><span class="ok">S</span><span class="near">T</span><span class="no">A</span><span class="no">R</span></div>
+          <span class="leg"><i class="ok"></i> right letter, right place</span><span class="leg"><i class="near"></i> in the word, but somewhere else</span><span class="leg"><i class="no"></i> not in the word</span></li>
+        <li><b>Hard mode:</b> only real words count, and every letter you have found must be used again.</li>
+        <li>You have ${WORDLE_TRIES} tries. Each wrong word adds a piece to the drawing.</li>
+      </ol>
+      <div style="text-align:center;margin-top:18px"><button class="btn" id="kwGo">I'm ready</button></div>`;
+    $("#kwGo").onclick = next;
+  };
+}
+let hmTyping = "";
+function wordleLock(gi, word, have, onWin) {
+  curGame = gi; const st = S.g[gi], W = [...word.toUpperCase()], N = W.length;
+  st.hm = st.hm && Array.isArray(st.hm.guesses) ? st.hm : { guesses: [], over: null, intro: false }; const hm = st.hm;
+  if (!hm.intro) return knowWordle(() => { hm.intro = true; save(); wordleLock(gi, word, have, onWin); });
+  if (hm.over === "lost") return penalty(gi, onWin);
+  if (hm.over === "won") return onWin();
+  const misses = hm.guesses.length, keyState = {}, rank = { no: 1, near: 2, ok: 3 };
+  hm.guesses.forEach(g => scoreGuess(g, W).forEach((r, i) => { const c = g[i]; if (!keyState[c] || rank[r] > rank[keyState[c]]) keyState[c] = r; }));
+  const row = (g, sc, cur) => `<div class="wrow">${W.map((_, i) => `<span class="${sc ? sc[i] : cur && i === g.length ? "caret" : ""}">${g[i] || ""}</span>`).join("")}</div>`;
+  scrollUp(); hintAction = null;
+  card().innerHTML = `<div class="gh"><div class="caps">Game ${ROMANS[gi]}</div><h2>The lock</h2><p>Type the whole word, then send it.</p></div>
+    <div style="text-align:center;font-style:italic;color:var(--ink-soft)">Your letters</div>${letterBoxes(have)}
+    ${GALLOWS(misses)}
+    <div class="wgrid">${hm.guesses.map(g => row(g, scoreGuess(g, W))).join("")}${row(hmTyping, null, true)}</div>
+    <div class="wmsg" id="wmsg"></div>
+    <div class="keys">${[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(c => `<button data-c="${c}" class="${keyState[c] || ""}">${c}</button>`).join("")}<button data-c="DEL" class="wide">⌫</button></div>
+    <div style="text-align:center;margin-top:14px"><button class="btn" id="sendWord">Send</button></div>
+    <div class="caps" style="text-align:center;color:var(--ink-soft);margin-top:10px">${WORDLE_TRIES - misses} tr${WORDLE_TRIES - misses === 1 ? "y" : "ies"} left</div>`;
+  const type = c => { if (c === "DEL") hmTyping = hmTyping.slice(0, -1); else if (hmTyping.length < N) hmTyping += c;
+    card().querySelector(".wgrid .wrow:last-child").outerHTML = row(hmTyping, null, true); $("#wmsg").textContent = ""; };
+  const refuse = msg => { const r = card().querySelector(".wgrid .wrow:last-child"); r.classList.remove("quake"); void r.offsetWidth; r.classList.add("quake"); $("#wmsg").textContent = msg; };
+  const freeze = () => { card().querySelectorAll(".keys button,#sendWord").forEach(b => b.disabled = true); };
+  const send = () => {
+    if (hmTyping.length < N) return refuse("Not enough letters");
+    if (!isWord(hmTyping, W)) return refuse("Not in the word list");
+    const hard = hardModeProblem(hmTyping, hm.guesses, W, have); if (hard) return refuse(hard);
+    const g = hmTyping; hmTyping = ""; hm.guesses.push(g);
+    if (g === W.join("")) { hm.over = "won"; save(); hm.over = null; wordleLock(gi, word, have, onWin); hm.over = "won"; freeze(); setTimeout(onWin, 1600); return; }
+    if (hm.guesses.length >= WORDLE_TRIES) { hm.over = "lost"; save(); hm.over = null; wordleLock(gi, word, have, onWin); hm.over = "lost"; freeze(); setTimeout(() => penalty(gi, onWin), 1400); return; }
+    save(); wordleLock(gi, word, have, onWin);
+  };
+  card().querySelector(".keys").onclick = e => { const b = e.target.closest("button[data-c]"); if (b && !b.disabled) type(b.dataset.c); };
+  $("#sendWord").onclick = send;
+  document.onkeydown = e => {
+    if (!card().querySelector(".wgrid") || $("#frozen").classList.contains("on")) return;
+    if (e.key === "Enter") { e.preventDefault(); send(); } else if (e.key === "Backspace") { e.preventDefault(); type("DEL"); }
+    else if (/^[a-zA-Z]$/.test(e.key)) type(e.key.toUpperCase());
+  };
+}
+
+// a sad message, frozen for 5 seconds — then the joke, then she carries on
+function penalty(gi, next) {
+  const P = gi === 1 ? { sad: GAME2.sadMessage, joke: GAME2.jokeMessage, button: "Open gift number 2" } : PENALTY[gi];
+  const f = $("#frozen");
+  f.innerHTML = `<div class="fz"><p>${P.sad}</p></div>`;
+  f.classList.add("on");
+  setTimeout(() => {
+    f.innerHTML = `<div class="fz"><p class="joke">${P.joke}</p><button class="btn" id="fzGo">${P.button}</button></div>`;
+    $("#fzGo").onclick = () => { f.classList.remove("on"); next(); };
+  }, 5000);
+}
+
+/* =================== GAME III: spot the difference (3 hearts) =================== */
+function game3() {
+  const st = S.g[2];
+  if (st && st.started) return spot();
+  S.g[2] = { started: true, pic: 0, found: [], hearts: GAME3.hearts }; save();
+  introCard(2, GAME3.intro, spot);
+}
+const heartSVG = full => `<svg viewBox="0 0 24 22"><path d="M12 21s-8.5-5.3-10.6-10.4C-.2 6.2 3.2 1.5 7.4 2.3c2 .4 3.6 1.9 4.6 3.6 1-1.7 2.6-3.2 4.6-3.6 4.2-.8 7.6 3.9 6 8.3C20.5 15.7 12 21 12 21z" fill="${full ? "var(--velvet)" : "none"}" stroke="var(--velvet)" stroke-width="1.4"/></svg>`;
+function spot() {
+  curGame = 2; const st = S.g[2], P = GAME3.pictures[st.pic % GAME3.pictures.length], N = P.diffs.length;
+  scrollUp();
+  const pic = (src, tag) => `<div class="spic" style="aspect-ratio:${P.ratio}"><img src="${src}" alt=""><span class="tag caps">${tag}</span><div class="marks"></div></div>`;
+  card().innerHTML = `<div class="gh"><div class="caps">Game III</div><h2>Spot the difference</h2><p>Tap the changes in either picture.</p>
+    <div class="caps" style="color:var(--gold-dark);margin-top:10px" id="spotCount"></div><div class="hearts" id="hearts"></div></div>
+    <button class="sizeBtn" type="button" id="sizeBtn">${S.bigPics ? "Side by side" : "⤢ Bigger pictures"}</button>
+    <div class="pics ${S.bigPics ? "big" : "side"}">${pic(P.a, "I")}${pic(P.b, "II")}</div>${hintButton()}${skipButton("Show me the rest")}`;
+  $("#sizeBtn").onclick = () => { S.bigPics = !S.bigPics; save(); spot(); };
+  const mark = (cls, d, keep) => card().querySelectorAll(".marks").forEach(m => {
+    const el = document.createElement("i"); el.className = cls;
+    el.style.left = d[0] + "%"; el.style.top = d[1] + "%"; el.style.width = el.style.height = (d[2] * 2) + "%";
+    el.style.marginLeft = el.style.marginTop = 0; el.style.transform = "translate(-50%,-50%)";
+    m.appendChild(el); if (!keep) setTimeout(() => el.remove(), 1600);
+  });
+  const upd = () => {
+    $("#spotCount").textContent = `${st.found.length} of ${N} found`;
+    $("#hearts").innerHTML = Array.from({ length: GAME3.hearts }, (_, i) => heartSVG(i < st.hearts)).join("");
+    if (st.found.length === N) setTimeout(() => {
+      card().innerHTML = `<div style="text-align:center"><div class="caps" style="color:var(--gold-dark)">Game III complete</div><div class="gtitle">All ${N} found</div>
+        <div class="rule2"><i></i></div><p class="which">No gift this time — but a clue to keep for the end:</p>
+        <p style="font-style:italic;font-size:21px;line-height:1.4;margin:6px 0 14px">${GAME3.clue}</p><p class="which">The fourth star is now shining for you.</p><button class="btn" id="doneG">Return to the stars</button></div>`;
+      $("#doneG").onclick = () => finishGame(2);
+    }, 500);
+  };
+  st.found.forEach(i => mark("ring", P.diffs[i], true));
+  card().querySelectorAll(".spic").forEach(box => box.addEventListener("click", e => {
+    const b = box.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * 100, y = (e.clientY - b.top) / b.height * 100;
+    const hit = P.diffs.findIndex(([dx, dy, r]) => Math.hypot((x - dx) * b.width, (y - dy) * b.height) / 100 <= (r + 3) * b.width / 100);
+    if (hit < 0) {
+      mark("miss", [x, y, 3]); st.hearts--; save(); upd();
+      if (st.hearts <= 0) setTimeout(() => {                    // all hearts lost: the penalty, then a new picture
+        st.pic++; st.found = []; st.hearts = GAME3.hearts; st.hint = { left: HINT_MAX, next: Date.now() + HINT_FIRST * 1000 }; save();
+        penalty(2, spot);
+      }, 400);
+      return;
+    }
+    if (st.found.includes(hit)) return;
+    st.found.push(hit); save(); mark("ring", P.diffs[hit], true);
+    const note = GAME3.notes[hit];
+    if (shown(note)) setTimeout(() => noteCard(note, upd), 600); else upd();
+  }));
+  setHint(() => { const i = P.diffs.findIndex((_, k) => !st.found.includes(k)); if (i < 0) return false; mark("hintc", P.diffs[i]); });
+  wireSkip(() => { P.diffs.forEach((d, i) => { if (!st.found.includes(i)) { st.found.push(i); mark("ring", d, true); } }); save(); upd(); });
+  upd();
+}
+function noteCard(text, done) {
+  const m = $("#noteModal");
+  $("#noteInner").innerHTML = `<div class="caps" style="color:var(--gold-dark)">A note for you</div><div class="rule2"><i></i></div>
+    <div style="font-style:italic;font-size:23px;line-height:1.35;margin:4px 0 22px">${text}</div><button class="btn" id="noteOk">Continue</button>`;
+  m.classList.add("on"); $("#noteOk").onclick = () => { m.classList.remove("on"); done && done(); };
+}
+
+/* =================== GAME IV: rebuild the memory =================== */
+// each digit sits whole in its own piece (third row), so the code reads left to right once rebuilt
+const picHTML = () => `<img src="${GAME4.photo}" alt=""><div class="code4">${[...GAME4.code].map((d, i) => `<span style="left:${12.5 + 25 * i}%">${d}</span>`).join("")}</div>`;
+function game4() {
+  const st = S.g[3];
+  if (st && st.started) return st.solved ? numberLock(GAME4.code, codeThenGift) : jigsaw();
+  let pos; do { pos = shuffle([...Array(16).keys()]); } while (pos.filter((p, i) => p === i).length > 2);
+  S.g[3] = { started: true, pos, solved: false, previewed: false }; save();
+  introCard(3, GAME4.intro, jigsaw);
+}
+function jigsaw() {
+  curGame = 3; const st = S.g[3], N = 4, pos = st.pos; let sel = null;
+  scrollUp();
+  card().innerHTML = `<div class="gh"><div class="caps">Game IV</div><h2>Rebuild the memory</h2><p id="jigSub">Tap two pieces to swap them.</p></div>
+    <div class="board" id="board">${[...Array(16).keys()].map(t => `<div class="tile" data-t="${t}"><div class="full" style="left:${-(t % N) * 100}%;top:${-Math.floor(t / N) * 100}%">${picHTML()}</div></div>`).join("")}
+      <div class="peek" id="peek"><img src="${GAME4.photo}" alt=""><div class="count" id="count"></div></div></div>
+    <div class="timerbar" id="timerbar"><i></i></div>
+    <div class="tools" id="tools">${hintButton()}${skipButton("Solve it for me")}</div>`;
+  const tiles = [...card().querySelectorAll(".tile")];
+  const place = () => tiles.forEach(el => { const t = +el.dataset.t, p = pos[t]; el.style.transform = `translate(${(p % N) * 100}%,${Math.floor(p / N) * 100}%)`; });
+  const solved = () => {
+    st.solved = true; save(); $("#board").classList.add("solved");
+    setTimeout(() => { $("#tools").innerHTML = `<p style="font-style:italic;text-align:center;margin:10px 0 16px">Remember the code written across the photo.</p><button class="btn" id="toLock">Go to the lock</button>`;
+      $("#toLock").onclick = () => numberLock(GAME4.code, codeThenGift); }, 700);
+  };
+  place();
+  if (!st.previewed) {                                     // ten seconds to look at the whole photo
+    let n = GAME4.previewSeconds; const pk = $("#peek"), c = $("#count"), tb = $("#timerbar");
+    pk.classList.add("on", "full"); $("#jigSub").textContent = "Remember this photo…"; c.textContent = n;
+    tb.classList.add("on"); requestAnimationFrame(() => requestAnimationFrame(() => { tb.firstChild.style.transition = `transform ${n}s linear`; tb.firstChild.style.transform = "scaleX(0)"; }));
+    const iv = setInterval(() => { n--; c.textContent = n; if (n <= 0) { clearInterval(iv); pk.classList.remove("on", "full"); tb.classList.remove("on"); $("#jigSub").textContent = "Tap two pieces to swap them."; st.previewed = true;
+      const h = hintState(); h.next = Date.now() + HINT_FIRST * 1000; save(); } }, 1000);
+  }
+  $("#board").onclick = e => {
+    const el = e.target.closest(".tile"); if (!el || st.solved || !st.previewed) return;
+    const t = +el.dataset.t;
+    if (sel === null) { sel = t; el.classList.add("sel"); return; }
+    if (sel === t) { el.classList.remove("sel"); sel = null; return; }
+    [pos[sel], pos[t]] = [pos[t], pos[sel]]; tiles[sel].classList.remove("sel"); sel = null; save(); place();
+    if (pos.every((p, i) => p === i)) solved();
+  };
+  setHint(() => { if (!st.previewed) return false; const pk = $("#peek"); pk.classList.add("on"); setTimeout(() => pk.classList.remove("on"), 3000); });
+  wireSkip(() => { pos.forEach((_, i) => pos[i] = i); st.previewed = true; place(); solved(); });
+}
+function showPhotoAgain() {
+  const m = $("#photoAgain");
+  m.innerHTML = `<div class="frame">${picHTML()}</div><div class="caps" style="color:var(--gold-light);margin-top:14px">3 seconds…</div>`;
+  m.classList.add("on"); setTimeout(() => m.classList.remove("on"), 3000);
+}
+
+/* =================== GAME V: the final guess =================== */
+function game5() {
+  const st = S.g[4];
+  if (st && st.started) return guess5();
+  S.g[4] = { started: true, round: 0, clues: [], left: GAME5.guesses, tried: [], picking: false, done: null }; save();
+  introCard(4, GAME5.intro, guess5);
+}
+function guess5(focus) {
+  curGame = 4; hintAction = null; const st = S.g[4], G = GAME5;
+  if (!focus) scrollUp();
+  if (st.done) return endGuess(st.done === "found");
+  const stars = G.starClues.map((c, i) => shown(c) ? `<li><span>Star ${ROMANS[i]}</span>${c}</li>` : "").join("");
+  const roundsLeft = G.rounds.length - st.round;
+  card().innerHTML = `<div class="gh"><div class="caps">Game V</div><h2>The final guess</h2></div>
+    ${stars ? `<div class="caps sect" style="margin-top:0">From your stars</div><ul class="starclues">${stars}</ul>` : ""}
+    <div class="caps sect">Your clues</div>
+    <ul class="clues">${st.clues.length ? st.clues.map(c => `<li><span>${c.q}</span>${c.a}</li>`).join("") : `<li class="none">No clues yet — you can try a guess right away.</li>`}</ul>
+    <div id="pickArea">${st.picking ? `<div class="caps" style="text-align:center;color:var(--gold-dark);margin:16px 0 8px">Choose one question</div>
+      <div class="opts">${G.rounds[st.round].map((x, i) => `<button class="opt" data-i="${i}"><span class="k">?</span><span>${x.q}</span></button>`).join("")}</div>`
+      : roundsLeft > 0 ? `<div style="text-align:center;margin:16px 0 4px"><button class="btn" id="askClue">Ask for a clue · ${roundsLeft} left</button></div>`
+      : `<p style="text-align:center;font-style:italic;color:var(--ink-soft)">No clues left — it's time to guess.</p>`}</div>
+    <form class="answer" id="gf" style="margin-top:18px"><input id="gIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Your guess"><button class="btn" type="submit">Guess</button></form>
+    <div class="guessesLeft">${Array.from({ length: G.guesses }, (_, i) => `<i class="${i < st.left ? "on" : ""}"></i>`).join("")}<span class="caps">${st.left} guess${st.left === 1 ? "" : "es"} left</span></div>
+    ${st.tried.length ? `<p class="tried">${st.tried.map(t => `<s>${t}</s>`).join(" · ")}</p>` : ""}
+    ${st.round >= G.reminderAfter && G.reminder ? `<div style="text-align:center;margin-top:14px"><button class="quiet" type="button" id="remind">${st.remind ? "Hide" : "Remind me what each game gave me"}</button></div>
+      ${st.remind ? `<ul class="starclues">${G.reminder.map(r => `<li>${r}</li>`).join("")}</ul>` : ""}` : ""}`;
+  if ($("#remind")) $("#remind").onclick = () => { st.remind = !st.remind; save(); guess5(true); };
+  if ($("#askClue")) $("#askClue").onclick = () => { st.picking = true; save(); guess5(true); };
+  const opts = card().querySelector("#pickArea .opts");
+  if (opts) opts.onclick = e => { const b = e.target.closest(".opt"); if (!b) return;
+    const x = G.rounds[st.round][+b.dataset.i]; st.clues.push(x); st.round++; st.picking = false; save(); guess5(true); };
+  if (focus) setTimeout(() => { try { $("#pickArea").scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {} }, 30);
+  $("#gf").onsubmit = e => {
+    e.preventDefault(); $("#gIn").blur(); const raw = $("#gIn").value.trim(), v = norm(raw); if (!v || st.done || $("#almost").classList.contains("on")) return;
+    $("#gf button").disabled = true;
+    if (G.answers.some(a => norm(a) === v)) { st.done = "found"; save(); return endGuess(true); }
+    st.left--; st.tried.push(raw); save();
+    if (st.left <= 0) { st.done = "missed"; save(); return almost(() => penalty(4, () => endGuess(false))); }
+    almost(() => guess5(true));
+  };
+}
+function endGuess(found) {
+  const G = GAME5, msg = [].concat((found ? G.found : G.missed) || G.found || []);
+  scrollUp();
+  card().innerHTML = `<div style="text-align:center">
+    <div class="orbit" aria-hidden="true"><i class="path"></i><div class="arm"><b class="s1"></b><b class="s2"></b></div></div>
+    <div class="caps" style="color:var(--gold-dark)">${found ? "You found it" : "It was…"}</div>
+    <div class="gtitle">${G.reveal}</div><div class="rule2"><i></i></div>${msg.filter(shown).map(p => `<p class="which">${p}</p>`).join("")}
+    <button class="btn" id="claim" style="margin-top:10px">Continue</button></div>`;
+  $("#claim").onclick = () => { won = 5; S.won = 5; S.cur = null; delete S.g[4]; S.ended = true; save(); startEnding(); };
+}
+function letterReward() {
+  scrollUp();
+  card().innerHTML = `<div style="text-align:center"><div class="caps" style="color:var(--gold-dark)">You have won</div><div class="gtitle">The last gift</div>
+    <div class="env5"><div class="eb"></div><div class="ef"></div><div class="flap"></div><div class="wax">${CONTENT.friendName.charAt(0)}</div></div>
+    <div class="rule2"><i></i></div><p class="which">Open your letter now.</p><p class="gnote">Take all the time you need. When you have read it, come back here.</p>
+    <button class="btn" id="readIt">I've read it</button></div>`;
+  $("#readIt").onclick = () => { won = 5; S.won = 5; S.cur = null; delete S.g[4]; S.ended = true; save(); startEnding(); };
+}
+
+/* =================== THE ENDING (can be watched again) =================== */
+function startEnding() {
+  goScene("act5", () => {
+    const box = $("#endSlides"), photos = ENDING.photos.filter(Boolean), STEP = 2600;
+    $("#endWax").textContent = CONTENT.friendName.charAt(0);
+    box.innerHTML = `<div class="pile"></div>`; box.scrollTop = 0; box.classList.remove("gone");
+    $("#endFinal").classList.remove("on");
+    const pile = box.querySelector(".pile"), W = Math.min(innerWidth * .66, 330);
+    let top = innerHeight * .16, k = 0;
+    const next = () => {
+      if (k >= photos.length) return setTimeout(() => { box.classList.add("gone"); $("#endFinal").classList.add("on"); }, 2200);
+      const im = new Image(), n = k++;
+      im.onload = im.onerror = () => {
+        const h = W * ((im.naturalHeight || 3) / (im.naturalWidth || 4)) + 16;      // + white border
+        const left = n % 2 ? innerWidth - W - innerWidth * .07 : innerWidth * .07;
+        const p = document.createElement("div"); p.className = "print";
+        p.style.cssText = `top:${top}px;left:${left}px;width:${W}px;z-index:${n + 1};--r:${n % 2 ? 3.5 : -3}deg`;
+        p.appendChild(im); pile.appendChild(p);
+        pile.style.height = top + h + innerHeight * .3 + "px";
+        requestAnimationFrame(() => p.classList.add("in"));
+        try { box.scrollTo({ top: Math.max(0, top + h / 2 - innerHeight / 2), behavior: "smooth" }); } catch (e) { box.scrollTop = top + h / 2 - innerHeight / 2; }
+        top += h * .62;                                                              // the next one covers only the lower part
+        setTimeout(next, STEP);
+      };
+      im.src = photos[n];
+    };
+    setTimeout(next, 600);
+  });
+}
+$("#endL1").textContent = ENDING.line1; $("#endL2").textContent = ENDING.line2; $("#endSm").textContent = ENDING.small;
+$(".endstars").innerHTML = [0, 1, 2, 3, 4].map(i => `<path d="${starPath(20 + i * 40, 22, .36)}" fill="#e7c574" stroke="#8a6526" stroke-width=".5"/>`).join("");
+$("#endAgain").onclick = () => goScene("act3", () => drawMap(false));
+$("#endKeep").onclick = () => openKeepsakes();
+
+/* ---------- keepsakes: every message, her plans, and the montage ---------- */
+function openKeepsakes() {
+  S.cur = null; save();
+  goScene("act4", () => {
+    drawCity(null);
+    const msgs = [...GAME1.steps.map(s => s.after), ...GAME2.questions.map(q => q.after), ...GAME3.notes, ...[].concat(GAME5.found), ...GIFTS.filter(Boolean).map(g => g.note)].filter(shown);
+    card().innerHTML = `<div class="gh"><div class="caps">Keepsakes</div><h2>Everything, in one place</h2><div class="rule2"><i></i></div></div>
+      <div style="text-align:center;margin-bottom:22px"><button class="btn" id="watch">Watch our photos again</button></div>
+      ${msgs.length ? `<div class="caps sect">The messages</div><div class="msgs">${msgs.map(m => `<p>${m}</p>`).join("")}</div>` : ""}`;
+    $("#watch").onclick = startEnding;
+  });
+}
+
+/* ---------- going back to the tree (progress is kept) ---------- */
+function backToTree() { try { sessionStorage.setItem("jouly-replay", "1"); } catch (e) { S.replay = true; save(); } location.reload(); }
+$("#toTree").onclick = backToTree;
+document.querySelectorAll(".startOver").forEach(b => { b.onclick = () => {
+  if (!b.dataset.armed) { b.dataset.armed = 1; b.textContent = "Tap again — this erases all progress"; setTimeout(() => { delete b.dataset.armed; b.textContent = "Start everything over"; }, 3000); return; }
+  try { localStorage.removeItem(KEY); sessionStorage.setItem("jouly-replay", "1"); } catch (e) {} location.reload(); }; });
+let replayTree = false;
+try { replayTree = sessionStorage.getItem("jouly-replay") === "1"; sessionStorage.removeItem("jouly-replay"); } catch (e) {}
+if (S.replay) { replayTree = true; delete S.replay; save(); }
+
+/* ---------- skipping the opening ---------- */
+function skipOpening() {
+  timers.forEach(clearTimeout); timers.length = 0;
+  document.body.classList.add("shown", "allLit", "real");
+  $("#act1").style.display = "none"; $("#skipOpen").style.display = "none";
+  buildMoon(); document.body.classList.add("act2", "showLetter");
+  revealLetter(true);
+}
+$("#skipOpen").onclick = skipOpening;
+
+/* ---------- start ---------- */
+if (!replayTree && (location.hash === "#map" || S.won > 0 || S.cur != null)) {
+  document.body.classList.add("shown"); $("#act1").style.display = "none"; $("#skipOpen").style.display = "none";
+  if (S.cur != null && S.cur >= 0 && S.cur < 5) openGame(S.cur); else { S.cur = null; goScene("act3", () => drawMap(false)); }
+} else run();
+
+
+</script>
+</body>
+</html>
